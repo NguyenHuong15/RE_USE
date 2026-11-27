@@ -1,0 +1,35 @@
+.sell-desk { max-width: 1270px; }
+.sell-form { display: grid; grid-template-columns: minmax(15rem, .75fr) minmax(0, 1.35fr); gap: .9rem; align-items: start; }
+.sell-photo-panel, .sell-details-panel { padding: clamp(.95rem, 2.7vw, 1.8rem); }
+.sell-photo-panel { background: var(--color-primary-light); }
+.sell-photo-panel h2, .sell-details-panel h2 { font-size: clamp(1.6rem, 3vw, 2.5rem); }
+.sell-photo-panel > p, .sell-details-panel > p { margin: .45rem 0 1rem; color: var(--color-muted); font-size: var(--text-label); }
+.sell-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.sell-field--wide { grid-column: 1 / -1; }
+.sell-fields .form-group { margin-bottom: 0; }
+.sell-field-error { color: var(--color-danger); font-size: var(--text-small); }
+.sell-field-error:empty { display: none; }
+.sell-form input[aria-invalid="true"], .sell-form select[aria-invalid="true"], .sell-form textarea[aria-invalid="true"] { border-color: var(--color-danger); }
+.sell-description { resize: vertical; }
+.sell-description-meta { display: flex; justify-content: space-between; gap: .55rem; }
+#description-count { margin-left: auto; color: var(--color-muted); font-size: var(--text-small); }
+.sell-upload { display: grid; align-content: center; justify-items: center; gap: .75rem; min-height: 12rem; padding: .8rem; border: 1px dashed var(--color-primary-dark); border-radius: var(--radius); background: var(--color-accent); text-align: center; cursor: pointer; font-weight: 700; }
+.sell-upload:hover { background: #e8f0ae; }
+.sell-upload:focus-within { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+.sell-upload i { font-size: 2rem; }
+.sell-photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.1rem, 1fr)); gap: .45rem; margin: .55rem 0; }
+.sell-photo-grid:empty { display: none; }
+.sell-photo { position: relative; aspect-ratio: 1; overflow: hidden; border: var(--line); border-radius: .65rem; background: var(--color-bg); }
+.sell-photo img { width: 100%; height: 100%; object-fit: cover; }
+.sell-photo.is-removed img { opacity: .3; }
+.sell-photo.is-removed::after { position: absolute; inset: auto 0 0; padding: .25rem; background: var(--color-night); color: white; text-align: center; font-size: var(--text-small); content: "Sẽ xóa"; }
+.sell-photo__remove, .sell-photo__restore { position: absolute; z-index: 1; top: .25rem; right: .25rem; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; padding: 0; border-radius: 50%; background: var(--color-night); color: white; }
+.sell-photo__badge { position: absolute; top: .25rem; left: .25rem; padding: .2rem .35rem; border-radius: .4rem; background: var(--color-primary-dark); color: white; font-size: var(--text-small); }
+.sell-submit-bar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: end; gap: .55rem; padding-top: .7rem; border-top: var(--line); }
+.sell-actions { display: flex; flex-wrap: wrap; gap: .55rem; }
+.sell-message { flex: 1 1 15rem; padding: .55rem .65rem; border-radius: .6rem; background: var(--color-success-light); color: var(--color-success); font-size: var(--text-label); }
+.sell-message--error { background: var(--color-danger-light); color: var(--color-danger); }
+.sell-spinner { width: .95rem; height: .95rem; border: 2px solid #fff6; border-top-color: white; border-radius: 50%; animation: sell-spin .75s linear infinite; }
+@keyframes sell-spin { to { transform: rotate(360deg); } }
+@media (max-width: 810px) { .sell-form { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 540px) { .sell-fields { grid-template-columns: minmax(0, 1fr); } }

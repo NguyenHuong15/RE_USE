@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quản trị | REUSE</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/header.css">
+  <link rel="stylesheet" href="/css/footer.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container content-pad admin-page">
+    <header class="desk-heading"><h1 class="page-title">Quản trị REUSE</h1></header>
+    <div class="admin-workspace">
+      <nav class="admin-tabs panel" role="tablist" aria-label="Chức năng quản trị">
+        <button type="button" class="admin-tab active" data-tab="stats" role="tab" aria-selected="true" aria-controls="tab-stats"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i> Thống kê</button>
+        <button type="button" class="admin-tab" data-tab="products" role="tab" aria-selected="false" aria-controls="tab-products"><i class="fa-solid fa-tags" aria-hidden="true"></i> Sản phẩm <span class="admin-tab__count" id="count-products" hidden></span></button>
+        <button type="button" class="admin-tab" data-tab="reports" role="tab" aria-selected="false" aria-controls="tab-reports"><i class="fa-solid fa-flag" aria-hidden="true"></i> Báo cáo <span class="admin-tab__count" id="count-reports" hidden></span></button>
+        <button type="button" class="admin-tab" data-tab="users" role="tab" aria-selected="false" aria-controls="tab-users"><i class="fa-solid fa-users" aria-hidden="true"></i> Người dùng</button>
+        <button type="button" class="admin-tab" data-tab="categories" role="tab" aria-selected="false" aria-controls="tab-categories"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Danh mục</button>
+      </nav>
+      <div class="admin-content">
+        <section id="tab-stats" class="admin-panel" role="tabpanel">
+          <div id="stats-cards" class="stat-grid"></div>
+        </section>
+    
+        <section id="tab-products" class="admin-panel" role="tabpanel" hidden>
+          <div class="admin-toolbar">
+            <label for="product-status">Trạng thái</label>
+            <select id="product-status" class="form-input">
+              <option value="pending">Chờ duyệt</option>
+              <option value="approved">Đã duyệt</option>
+              <option value="rejected">Bị từ chối</option>
+              <option value="sold">Đã bán</option>
+              <option value="all">Tất cả</option>
+            </select>
+          </div>
+          <div id="products-table" class="admin-table-wrap"></div>
+          <div id="products-pagination" class="pagination"></div>
+        </section>
+    
+        <section id="tab-reports" class="admin-panel" role="tabpanel" hidden>
+          <div class="admin-toolbar">
+            <label for="report-status">Trạng thái</label>
+            <select id="report-status" class="form-input">
+              <option value="pending">Chờ xử lý</option>
+              <option value="resolved">Đã xử lý</option>
+              <option value="dismissed">Đã bỏ qua</option>
+              <option value="all">Tất cả</option>
+            </select>
+          </div>
+          <div id="reports-table" class="admin-table-wrap"></div>
+          <div id="reports-pagination" class="pagination"></div>
+        </section>
+    
+        <section id="tab-users" class="admin-panel" role="tabpanel" hidden>
+          <form id="user-filter" class="admin-toolbar" novalidate>
+            <input type="search" id="user-search" class="form-input" placeholder="Tìm theo tên hoặc email" maxlength="100">
+            <select id="user-status" class="form-input" aria-label="Lọc trạng thái tài khoản">
+              <option value="all">Tất cả</option>
+              <option value="active">Đang hoạt động</option>
+              <option value="locked">Đã khóa</option>
+            </select>
+            <button type="submit" class="btn btn-primary btn-sm">Tìm</button>
+          </form>
+          <div id="users-table" class="admin-table-wrap"></div>
+          <div id="users-pagination" class="pagination"></div>
+        </section>
+    
+        <section id="tab-categories" class="admin-panel" role="tabpanel" hidden>
+          <form id="category-form" class="admin-card" novalidate>
+            <h2 id="category-form-title">Thêm danh mục</h2>
+            <input type="hidden" id="category-id">
+            <div class="form-group">
+              <label class="form-label" for="category-name">Tên danh mục</label>
+              <input class="form-input" id="category-name" maxlength="100" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="category-description">Mô tả</label>
+              <input class="form-input" id="category-description" maxlength="2000">
+            </div>
+            <p id="category-error" class="form-error" role="alert"></p>
+            <div class="admin-actions">
+              <button type="submit" class="btn btn-primary btn-sm" id="category-submit">Thêm danh mục</button>
+              <button type="button" class="btn btn-outline btn-sm" id="category-cancel" hidden>Hủy sửa</button>
+            </div>
+          </form>
+          <div id="categories-table" class="admin-table-wrap"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

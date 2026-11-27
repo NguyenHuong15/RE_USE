@@ -1,0 +1,9 @@
+node_modules/
+.env
+.reuse-demo/
+server/uploads/products/*
+!server/uploads/products/.gitkeep
+!server/uploads/products/sample-*.jpg
+.DS_Store
+.vscode/
+*.log

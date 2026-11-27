@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Khám phá | REUSE</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/header.css">
+  <link rel="stylesheet" href="/css/footer.css">
+  <link rel="stylesheet" href="/css/products.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="catalog">
+    <header class="catalog-intro">
+      <div class="container">
+        <h1 class="page-title">Khám phá đồ cũ</h1>
+        <div class="catalog-categories" id="catalog-categories" aria-label="Chọn danh mục" role="group" hidden></div>
+      </div>
+    </header>
+
+    <section class="container catalog-results" id="results" aria-label="Kết quả tìm kiếm">
+      <div class="catalog-toolbar">
+        <p id="result-summary" role="status" aria-live="polite"></p>
+        <div class="catalog-tools">
+          <button type="button" id="filter-toggle" class="btn btn-outline" aria-expanded="false" aria-controls="filter-panel">
+            <i class="fa-solid fa-sliders" aria-hidden="true"></i> Bộ lọc
+          </button>
+          <select class="form-input" id="f-sort" aria-label="Sắp xếp sản phẩm">
+            <option value="newest">Mới nhất</option>
+            <option value="price_asc">Giá tăng dần</option>
+            <option value="price_desc">Giá giảm dần</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-panel panel" id="filter-panel">
+        <form id="filter-form" class="catalog-filters" novalidate>
+          <label class="catalog-field" for="f-search">Từ khóa
+            <input class="form-input" id="f-search" name="search" type="search" maxlength="100" placeholder="Tên sản phẩm">
+          </label>
+          <label class="catalog-field" for="f-category">Danh mục
+            <select class="form-input" id="f-category" name="category_id">
+              <option value="">Tất cả danh mục</option>
+            </select>
+          </label>
+          <label class="catalog-field" for="f-condition">Tình trạng
+            <select class="form-input" id="f-condition" name="condition">
+              <option value="">Tất cả tình trạng</option>
+              <option value="new">Mới 100%</option>
+              <option value="like_new">Như mới (~99%)</option>
+              <option value="good">Tốt (~90%)</option>
+              <option value="fair">Khá (~70%)</option>
+            </select>
+          </label>
+          <fieldset class="catalog-field price-range">
+            <legend>Khoảng giá (₫)</legend>
+            <div class="price-range__inputs">
+              <input class="form-input" id="f-min" name="min_price" inputmode="numeric" aria-label="Giá từ" placeholder="Từ" autocomplete="off">
+              <input class="form-input" id="f-max" name="max_price" inputmode="numeric" aria-label="Giá đến" placeholder="Đến" autocomplete="off">
+            </div>
+            <p id="price-error" class="form-error" role="alert" hidden></p>
+          </fieldset>
+          <div class="filter-actions">
+            <button type="submit" class="btn btn-primary">Áp dụng</button>
+            <button type="button" id="btn-reset" class="btn btn-outline">Xóa bộ lọc</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="product-list" class="lineup-grid" aria-live="polite"></div>
+      <div id="state-box" class="state-box" hidden></div>
+      <nav id="pagination" class="pagination" aria-label="Phân trang" hidden></nav>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/wishlist.js"></script>
+  <script src="/js/products.js"></script>
+</body>
+</html>

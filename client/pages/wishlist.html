@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đồ đã lưu | REUSE</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/header.css">
+  <link rel="stylesheet" href="/css/footer.css">
+  <link rel="stylesheet" href="/css/wishlist.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container content-pad account-desk" id="wishlist-page">
+    <nav class="desk-nav" aria-label="Tài khoản">
+      <a href="/pages/profile.html">Hồ sơ cá nhân</a>
+      <a href="/pages/wishlist.html" aria-current="page">Đồ đã lưu</a>
+      <a href="/pages/my-products.html">Tin đăng của tôi</a>
+    </nav>
+    <header class="desk-heading section-heading">
+      <h1 class="page-title">Đồ đã lưu</h1>
+      <span class="badge" id="wishlist-count">0 sản phẩm</span>
+    </header>
+    <p class="tv5-feedback" id="wishlist-feedback" role="status" aria-live="polite"></p>
+    <p class="tv5-state" id="wishlist-state" role="status">Đang tải đồ đã lưu…</p>
+    <button type="button" class="btn btn-outline" id="wishlist-retry" hidden>Thử lại</button>
+    <div class="lineup-grid" id="wishlist-grid" aria-busy="true"></div>
+    <div class="empty-state wishlist-empty" id="wishlist-empty" hidden>
+      <h2>Chưa có món đồ nào được lưu</h2>
+      <p>Chạm vào trái tim trên món đồ bạn thích để lưu lại.</p>
+      <a class="btn btn-primary" href="/pages/products.html">Khám phá sản phẩm</a>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/wishlist.js"></script>
+</body>
+</html>

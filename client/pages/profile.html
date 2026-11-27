@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hồ sơ cá nhân | REUSE</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/header.css">
+  <link rel="stylesheet" href="/css/footer.css">
+  <link rel="stylesheet" href="/css/wishlist.css">
+  <link rel="stylesheet" href="/css/profile.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container content-pad account-desk" id="profile-page">
+    <nav class="desk-nav" aria-label="Tài khoản">
+      <a href="/pages/profile.html" aria-current="page">Hồ sơ cá nhân</a>
+      <a href="/pages/wishlist.html">Đồ đã lưu</a>
+      <a href="/pages/my-products.html">Tin đăng của tôi</a>
+    </nav>
+    <header class="desk-heading"><h1 class="page-title" id="profile-title">Hồ sơ cá nhân</h1></header>
+    <p class="tv5-feedback" id="profile-feedback" role="status" aria-live="polite"></p>
+    <p class="tv5-state" id="profile-state" role="status">Đang tải hồ sơ…</p>
+    <button type="button" class="btn btn-outline" id="profile-retry" hidden>Thử lại</button>
+    <form id="profile-form" class="profile-panel" hidden>
+      <fieldset id="profile-fields" class="profile-fields">
+        <legend class="visually-hidden">Thông tin cá nhân</legend>
+        <section class="profile-avatar-row panel" aria-labelledby="profile-photo-title">
+          <h2 id="profile-photo-title">Ảnh đại diện</h2>
+          <div class="profile-avatar-frame">
+            <img id="profile-avatar" alt="Ảnh đại diện của bạn" hidden>
+            <span id="profile-initial" aria-hidden="true">R</span>
+          </div>
+          <label class="btn btn-outline profile-file-label" for="avatar">Chọn ảnh mới</label>
+          <input class="visually-hidden" id="avatar" name="avatar" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="avatar-filename">
+          <p>JPG, PNG hoặc WebP · Tối đa 5 MB</p>
+          <p id="avatar-filename" class="profile-file-note" aria-live="polite">Chưa chọn ảnh mới</p>
+        </section>
+        <section class="panel profile-form-panel" aria-labelledby="profile-contact-title">
+          <h2 id="profile-contact-title">Thông tin liên hệ</h2>
+          <div class="form-group"><label class="form-label" for="full_name">Họ và tên <span aria-hidden="true">*</span></label><input class="form-input" id="full_name" name="full_name" required maxlength="100" autocomplete="name"></div>
+          <div class="form-group"><label class="form-label" for="email">Email</label><input class="form-input" id="email" name="email" type="email" readonly autocomplete="email" aria-describedby="email-note"><small id="email-note">Email đăng nhập không thể thay đổi.</small></div>
+          <div class="form-group"><label class="form-label" for="phone">Số điện thoại</label><input class="form-input" id="phone" name="phone" type="tel" maxlength="20" autocomplete="tel"></div>
+          <p class="profile-joined" id="profile-joined"></p>
+          <div class="profile-actions"><button type="button" class="btn btn-outline" id="profile-reset">Hủy thay đổi</button><button type="submit" class="btn btn-primary" id="profile-save">Lưu hồ sơ</button></div>
+        </section>
+      </fieldset>
+    </form>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/profile.js"></script>
+</body>
+</html>

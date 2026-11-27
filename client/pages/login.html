@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Đăng nhập | REUSE</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/header.css">
+  <link rel="stylesheet" href="/css/footer.css">
+  <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body class="account-entry">
+  <header id="site-header"></header>
+
+  <main class="container content-pad">
+    <div class="auth-layout">
+      <section class="auth-card" aria-labelledby="auth-title">
+        <nav class="auth-tabs" aria-label="Tài khoản">
+          <a href="/pages/login.html" aria-current="page">Đăng nhập</a>
+          <a href="/pages/register.html">Đăng ký</a>
+        </nav>
+        <h1 id="auth-title" class="page-title">Đăng nhập</h1>
+        <div id="auth-message" class="auth-alert" role="status"></div>
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="email" id="login-id-label">Email</label>
+            <input id="email" name="email" class="form-input" type="email" autocomplete="username" placeholder="ban@example.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="password">Mật khẩu</label>
+            <input id="password" name="password" class="form-input" type="password" autocomplete="current-password" required>
+          </div>
+          <button type="submit" id="submit-btn" class="btn btn-primary btn-auth">Đăng nhập</button>
+          <button type="button" id="login-phone-mode" class="btn btn-outline auth-method" hidden>Đăng nhập bằng số điện thoại</button>
+        </form>
+        <form id="oauth-link-form" method="post" hidden>
+          <div class="form-group">
+            <label class="form-label" for="oauth-link-password">Mật khẩu REUSE</label>
+            <input id="oauth-link-password" class="form-input" type="password" autocomplete="current-password" required>
+          </div>
+          <button class="btn btn-primary btn-auth" type="submit">Xác nhận liên kết</button>
+          <button class="btn btn-outline auth-method" type="button" id="oauth-link-cancel">Quay lại đăng nhập</button>
+        </form>
+        <div class="auth-social">
+          <p id="auth-social-label">Hoặc tiếp tục bằng</p>
+          <div class="auth-social-group" role="group" aria-labelledby="auth-social-label">
+            <button type="button" class="btn btn-outline" data-oauth-provider="google"><i class="fa-brands fa-google" aria-hidden="true"></i> Google</button>
+            <button type="button" class="btn btn-outline" data-oauth-provider="facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i> Facebook</button>
+          </div>
+          <p id="auth-social-status" class="auth-social-status" role="status" hidden></p>
+        </div>
+      </section>
+      <div class="auth-visual" aria-hidden="true">
+        <img src="/images/reuse-retro-camera.webp" width="1000" height="662" alt="">
+        <span>REUSE</span>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

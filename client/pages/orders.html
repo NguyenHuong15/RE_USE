@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đơn mua | REUSE</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/header.css">
+  <link rel="stylesheet" href="/css/footer.css">
+  <link rel="stylesheet" href="/css/shopping.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container content-pad shopping-shell" data-shopping-page="orders" aria-labelledby="shopping-title">
+    <nav class="desk-nav" aria-label="Mua hàng">
+      <a href="/pages/cart.html">Giỏ hàng</a>
+      <a href="/pages/orders.html" aria-current="page">Đơn mua</a>
+    </nav>
+    <header class="desk-heading"><h1 class="page-title" id="shopping-title">Đơn mua</h1></header>
+    <section class="shopping-orders" aria-label="Lịch sử mua hàng">
+      <div id="order-filters" class="shopping-filters" hidden>
+        <p id="order-count" role="status"></p>
+        <label>Trạng thái
+          <select id="order-filter" class="form-input">
+            <option value="">Tất cả</option>
+            <option value="ordered">Đã đặt</option>
+            <option value="ready">Sẵn sàng nhận</option>
+            <option value="received">Đã nhận</option>
+          </select>
+        </label>
+      </div>
+      <div id="shopping-state" class="shopping-state" role="status">Đang tải đơn mua…</div>
+      <ul id="shopping-list" class="shopping-list"></ul>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/shopping.js"></script>
+</body>
+</html>

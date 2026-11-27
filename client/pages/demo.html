@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giao dịch thử | REUSE</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/header.css">
+  <link rel="stylesheet" href="/css/footer.css">
+  <link rel="stylesheet" href="/css/demo.css">
+</head>
+<body class="market-trade">
+  <header id="site-header"></header>
+  <main class="demo-page">
+    <div class="container content-pad demo-container">
+      <header class="demo-deck">
+        <strong id="demo-mode-label">Chế độ trải nghiệm</strong>
+        <span id="demo-role">Giao dịch mô phỏng</span>
+      </header>
+      <p id="demo-status" class="demo-status" role="status">Đang tải bản thử…</p>
+      <div id="demo-content" hidden>
+        <div class="demo-toolbar">
+          <nav class="demo-breadcrumb" aria-label="Đường dẫn">
+            <a href="/index.html">Trang chủ</a><span aria-hidden="true">›</span>
+            <a href="/pages/products.html">Sản phẩm</a><span aria-hidden="true">›</span>
+            <span id="demo-crumb-product" aria-current="page">Giao dịch thử</span>
+          </nav>
+          <div class="demo-tools">
+            <label class="demo-picker">
+              <span class="demo-sr-only">Đổi sản phẩm</span>
+              <select id="demo-product-select" title="Đổi sản phẩm"></select>
+            </label>
+            <button class="demo-orders-shortcut" id="demo-orders-shortcut" type="button"
+              aria-controls="demo-passport" aria-expanded="false" hidden>
+              <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Đơn hàng
+            </button>
+            <details id="demo-wallet-strip" class="demo-wallet demo-topup" hidden>
+              <summary>
+                <span><small>Ví thử</small><strong id="demo-wallet">0 đ</strong></span>
+                <span class="demo-wallet-action">+ Nạp ví</span>
+              </summary>
+              <div class="demo-wallet-popover">
+                <p id="demo-held" class="demo-muted" hidden></p>
+                <form id="demo-top-up" class="demo-form">
+                  <label>Số tiền nạp thử
+                    <input name="amount" type="number" inputmode="numeric" min="1" max="50000000" step="1" required value="10000000">
+                  </label>
+                  <button class="btn btn-primary" type="submit">Xác nhận nạp</button>
+                </form>
+                <details class="demo-order-history" id="demo-passport" hidden>
+                  <summary>Hộ chiếu và đơn hàng</summary>
+                  <div class="demo-passport-metrics">
+                    <strong id="demo-impact"></strong>
+                    <span id="demo-impact-value"></span>
+                  </div>
+                  <div id="demo-orders"></div>
+                </details>
+              </div>
+            </details>
+          </div>
+        </div>
+        <p id="demo-guest" class="demo-guest" hidden>
+          <a id="demo-sign-in" href="/pages/login.html">Đăng nhập</a> để mua hàng hoặc trao đổi.
+        </p>
+        <div class="demo-layout">
+            <section class="demo-gallery-card" aria-label="Ảnh sản phẩm">
+              <div class="demo-media">
+                <div id="demo-product-image" class="demo-product-image"></div>
+                <span id="demo-condition" class="demo-condition" hidden></span>
+                <button type="button" id="demo-expand-photo" class="demo-expand-photo" hidden>
+                  <span aria-hidden="true">⛶</span><span class="demo-sr-only">Mở ảnh lớn</span>
+                </button>
+              </div>
+              <div id="demo-thumbnails" class="demo-thumbnails" aria-label="Chọn ảnh" hidden></div>
+            </section>
+            <section class="demo-trade-card" id="demo-product-sections" hidden aria-labelledby="demo-product-name">
+              <div class="demo-title-row">
+                <div>
+                  <div class="demo-product-state">
+                    <span id="demo-listing-state" class="demo-state"></span>
+                    <span class="demo-payment-note"><i class="fa-solid fa-credit-card" aria-hidden="true"></i> Thanh toán thử</span>
+                    <span id="demo-product-owner" class="demo-owner" hidden>Tin của bạn</span>
+                  </div>
+                  <h1 id="demo-product-name">Giao dịch thử</h1>
+                </div>
+                <div class="demo-title-actions">
+                  <button type="button" class="demo-icon-button" id="demo-share" title="Chia sẻ">
+                    <span aria-hidden="true">↗</span><span class="demo-sr-only">Sao chép link</span>
+                  </button>
+                </div>
+              </div>
+              <div class="demo-price-strip">
+                <div>
+                  <p id="demo-price-label" class="demo-muted">Giá bán</p>
+                  <div class="demo-price-values">
+                    <p id="demo-product-price" class="demo-price"></p>
+                    <del id="demo-price-original" class="demo-muted" hidden></del>
+                    <span id="demo-price-saving" class="demo-price-saving" hidden></span>
+                  </div>
+                </div>
+                <div class="demo-price-meta">
+                  <div class="demo-price-links">
+                    <a id="demo-product-link" href="/pages/products.html">Xem tin đăng</a>
+                    <button type="button" class="demo-text-action" id="demo-refresh" hidden>Làm mới</button>
+                  </div>
+                </div>
+              </div>
+              <div class="demo-tabs demo-trade-tabs" role="tablist" aria-label="Cách giao dịch">
+                <button type="button" role="tab" id="demo-tab-checkout" data-tab="checkout" aria-controls="demo-panel-checkout" aria-selected="true">
+                  Mua ngay
+                </button>
+                <button type="button" role="tab" id="demo-tab-negotiation" data-tab="negotiation" aria-controls="demo-panel-negotiation" aria-selected="false" tabindex="-1">
+                  Đấu giá
+                </button>
+              </div>
+              <section class="demo-panel" id="demo-panel-checkout" role="tabpanel" aria-labelledby="demo-tab-checkout" tabindex="0">
+                <div id="demo-checkout"></div>
+                <details class="demo-offers" id="demo-offers-card" hidden>
+                  <summary>Đề xuất giá</summary>
+                  <div id="demo-offers"></div>
+                </details>
+              </section>
+              <section class="demo-panel" id="demo-panel-negotiation" role="tabpanel" aria-labelledby="demo-tab-negotiation" tabindex="0" hidden>
+                <div id="demo-negotiation"></div>
+              </section>
+              <div class="demo-secondary-actions">
+                <div class="demo-cart-action" id="demo-cart-action" hidden></div>
+                <button type="button" class="btn btn-outline" id="demo-contact" aria-controls="demo-community-card" aria-expanded="false">
+                  <i class="fa-regular fa-comments" aria-hidden="true"></i> <span id="demo-contact-label">Chat với người bán</span>
+                </button>
+                <div class="demo-offer-action" id="demo-offer-action" hidden></div>
+                <button type="button" class="btn btn-outline" id="demo-swap" aria-controls="demo-community-card">
+                  <i class="fa-solid fa-right-left" aria-hidden="true"></i> Đề xuất đổi đồ
+                </button>
+              </div>
+            </section>
+          <div class="demo-support" id="demo-listing-details" hidden></div>
+          <section class="demo-community-card" id="demo-community-card" aria-label="Trao đổi và đánh giá" hidden>
+            <div class="demo-community-head">
+              <div class="demo-tabs demo-community-tabs" role="tablist" aria-label="Trao đổi và đánh giá">
+                <button type="button" role="tab" id="demo-tab-communication" data-tab="communication" aria-controls="demo-panel-communication" aria-selected="true">
+                  <i class="fa-solid fa-comments" aria-hidden="true"></i> Khung chat &amp; Hỏi đáp
+                  <span class="demo-tab-count" id="demo-chat-count" hidden></span>
+                </button>
+                <button type="button" role="tab" id="demo-tab-reviews" data-tab="reviews" aria-controls="demo-panel-reviews" aria-selected="false" tabindex="-1">
+                  <span class="demo-tab-star" aria-hidden="true">★</span> Đánh giá sản phẩm
+                  <span class="demo-tab-count" id="demo-review-count" hidden></span>
+                </button>
+              </div>
+              <p id="demo-chat-privacy" class="demo-chat-privacy"></p>
+            </div>
+            <section class="demo-panel" id="demo-panel-communication" role="tabpanel" aria-labelledby="demo-tab-communication" tabindex="0">
+              <div class="demo-chat-layout">
+                <div id="demo-communication"></div>
+                <aside class="demo-chat-tips" aria-label="Mẹo mua đồ cũ">
+                  <h2>Mẹo mua đồ cũ an toàn</h2>
+                  <ul>
+                    <li>Hỏi về tình trạng, ảnh và phụ kiện trước khi đặt mua.</li>
+                    <li>Dùng <strong>Đề xuất giá</strong> để ghi lại mức giá đã thương lượng.</li>
+                    <li>Nếu tự đến nhận, hẹn ở nơi công cộng và kiểm tra món đồ tại chỗ.</li>
+                  </ul>
+                </aside>
+              </div>
+            </section>
+            <section class="demo-panel demo-review-panel" id="demo-panel-reviews" role="tabpanel" aria-labelledby="demo-tab-reviews" tabindex="0" hidden>
+              <div id="demo-reviews"></div>
+            </section>
+          </section>
+        </div>
+      </div>
+    </div>
+    <dialog id="demo-photo-dialog" class="demo-photo-dialog" aria-label="Ảnh sản phẩm phóng to">
+      <form method="dialog"><button class="demo-icon-button" aria-label="Đóng ảnh" type="submit">×</button></form>
+      <img id="demo-zoom-img" alt="">
+    </dialog>
+  </main>
+  <footer id="site-footer"></footer>
+  <div id="toast-container"></div>
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/listing-details.js"></script>
+  <script src="/js/demo.js"></script>
+</body>
+</html>

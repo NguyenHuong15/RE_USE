@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tin đăng của tôi | REUSE</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/header.css">
+  <link rel="stylesheet" href="/css/footer.css">
+  <link rel="stylesheet" href="/css/my-products.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container content-pad seller-desk">
+    <nav class="desk-nav" aria-label="Tài khoản">
+      <a href="/pages/profile.html">Hồ sơ cá nhân</a>
+      <a href="/pages/wishlist.html">Đồ đã lưu</a>
+      <a href="/pages/my-products.html" aria-current="page">Tin đăng của tôi</a>
+    </nav>
+    <header class="desk-heading section-heading">
+      <h1 class="page-title">Tin đăng của tôi</h1>
+      <a class="btn btn-primary" href="/pages/sell.html">Đăng sản phẩm</a>
+    </header>
+    <section class="seller-toolbar" aria-label="Lọc tin đăng">
+      <div id="seller-status-tabs" class="seller-status-tabs" role="group" aria-label="Trạng thái tin">
+        <button type="button" class="is-active" data-status="" aria-pressed="true">Tất cả <span data-count="all">–</span></button>
+        <button type="button" data-status="pending" aria-pressed="false">Chờ duyệt <span data-count="pending">–</span></button>
+        <button type="button" data-status="approved" aria-pressed="false">Đã duyệt <span data-count="approved">–</span></button>
+        <button type="button" data-status="rejected" aria-pressed="false">Bị từ chối <span data-count="rejected">–</span></button>
+        <button type="button" data-status="sold" aria-pressed="false">Đã bán <span data-count="sold">–</span></button>
+      </div>
+      <label class="seller-search"><span class="visually-hidden">Tìm tin đăng</span><input id="seller-search-input" class="form-input" type="search" placeholder="Tìm trong tin đăng…" autocomplete="off"></label>
+    </section>
+    <p id="seller-feedback" class="seller-feedback" role="status" hidden></p>
+    <div id="my-products-list" class="seller-product-list" aria-live="polite"></div>
+    <div id="seller-empty" class="empty-state seller-empty" hidden>
+      <h2>Chưa có tin đăng nào</h2>
+      <p>Hãy đăng món đồ đầu tiên của bạn lên REUSE.</p>
+      <a class="btn btn-primary" href="/pages/sell.html">Đăng sản phẩm</a>
+    </div>
+    <p id="seller-loading" class="seller-loading" role="status">Đang tải tin đăng…</p>
+    <nav id="seller-pagination" class="pagination seller-pagination" aria-label="Phân trang" hidden></nav>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/my-products.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+.site-header { position: sticky; top: 0; z-index: 1000; padding-block: clamp(.5rem, 1.25vw, 1.1rem); padding-inline: var(--gutter); }
+.header-inner {
+  width: min(100%, calc(var(--page-width) - 2 * var(--gutter))); margin-inline: auto; padding: .65rem clamp(.7rem, 1.8vw, 1.6rem);
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: .5rem 1rem;
+  border: 1px solid rgb(255 255 255 / 72%); border-radius: 1.35rem; background: rgb(246 249 238 / 93%);
+  box-shadow: var(--shadow-sm); backdrop-filter: blur(18px) saturate(1.3);
+}
+.header-brand { align-self: center; justify-self: start; display: inline-flex; align-items: center; gap: .55rem; }
+.header-brand-mark { flex: none; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: .85rem 50% 50% 50%; background: var(--color-primary); color: white; font-size: 1.05rem; transform: rotate(-9deg); }
+.header-brand-name { font: 800 clamp(2rem, 3.15vw, 2.75rem)/.9 var(--font-display); letter-spacing: -.055em; }
+.header-nav, .header-actions { display: flex; align-items: center; gap: .32rem; min-width: 0; }
+.header-actions { justify-content: end; }
+.header-nav-item, .header-tool, .header-sell, .header-account-toggle {
+  display: inline-flex; align-items: center; justify-content: center; gap: .42rem;
+  padding: .5rem .75rem; min-height: 2.75rem; border-radius: .7rem; font-size: var(--text-label);
+  font-weight: 700; line-height: 1.2; white-space: nowrap;
+}
+.header-nav-item:hover, .header-nav-item[aria-current="page"], .header-tool:hover, .header-dropdown[open] > summary { background: var(--color-primary-light); }
+.header-sell { background: var(--color-primary-dark); color: white; }
+.header-sell:hover { background: var(--color-primary); }
+.header-tool { position: relative; min-width: 2.65rem; }
+.header-tool-icon { display: grid; place-items: center; }
+.header-cart-indicator { position: absolute; right: -.12rem; top: -.18rem; min-width: 1.05rem; padding: .08rem .15rem; border-radius: 99px; background: var(--color-primary); color: white; font-size: .68rem; text-align: center; }
+.header-dropdown { position: relative; }
+.header-dropdown > summary { list-style: none; cursor: pointer; }
+.header-dropdown > summary::-webkit-details-marker { display: none; }
+.header-popover { position: absolute; top: calc(100% + .55rem); z-index: 2; right: 0; width: max-content; max-width: calc(100vw - 2rem); padding: .6rem; border: var(--line); border-radius: var(--radius); background: var(--color-surface); box-shadow: var(--shadow-md); }
+.header-account-menu { min-width: 13rem; }
+.header-menu-name { max-width: 13rem; padding: .45rem .6rem; margin-bottom: .2rem; border-bottom: var(--line); overflow-wrap: anywhere; font-weight: 700; font-size: var(--text-label); }
+.header-popover .header-menu-item { display: flex; align-items: center; gap: .55rem; width: 100%; padding: .6rem .65rem; border-radius: .55rem; text-align: left; font-size: var(--text-label); font-weight: 700; }
+.header-menu-item:hover { background: var(--color-primary-light); }
+.header-menu-item i { width: 1.2rem; color: var(--color-primary); text-align: center; }
+.header-avatar { position: relative; display: grid; place-items: center; width: 1.85rem; height: 1.85rem; overflow: hidden; border-radius: 50%; background: var(--color-primary-light); color: var(--color-primary-dark); font-size: .75rem; }
+.header-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.header-account-toggle { padding-inline: .38rem .5rem; }
+.header-account-toggle .fa-chevron-down { font-size: .65rem; }
+.header-voucher { border-top: var(--line); margin-top: .25rem; padding: .6rem; width: min(16rem, 100%); }
+.header-voucher p { color: var(--color-muted); font-size: var(--text-small); }
+.header-voucher-code { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .35rem; margin-top: .5rem; }
+.header-voucher-code input { width: 100%; min-width: 0; padding: .34rem; border: var(--line); border-radius: .4rem; background: var(--color-bg); }
+.header-voucher-code button { padding: .42rem; border-radius: .4rem; background: var(--color-primary); color: white; font-size: var(--text-small); font-weight: 700; }
+
+.header-search {
+  width: min(33rem, calc(100% - 2rem)); max-height: calc(100% - 2rem); margin: 14vh auto auto;
+  padding: clamp(1.15rem, 4vw, 2rem); border: var(--outline); border-radius: var(--radius-large); background: var(--color-surface); color: var(--color-text);
+}
+.header-search::backdrop { background: rgb(26 35 23 / 53%); backdrop-filter: blur(4px); }
+.header-search-head { display: flex; align-items: center; justify-content: space-between; gap: .65rem; margin-bottom: .9rem; }
+.header-search-head h2 { font-size: clamp(1.9rem, 5vw, 2.65rem); }
+.header-search .search-box { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .55rem; }
+
+@media (max-width: 880px) {
+  .header-inner { grid-template-columns: 1fr auto; gap: .4rem; }
+  .header-nav { grid-column: 1 / -1; grid-row: 2; justify-content: center; border-top: var(--line); padding-top: .25rem; }
+  .header-actions { grid-column: 2; grid-row: 1; }
+}
+@media (max-width: 510px) {
+  .header-inner { position: relative; padding-inline: .52rem; border-radius: .95rem; }
+  .header-brand { gap: .34rem; }
+  .header-brand-mark { width: 1.9rem; height: 1.9rem; font-size: .9rem; }
+  .header-brand-name { font-size: 1.8rem; }
+  .header-actions { gap: .05rem; }
+  .header-sell { min-height: 2.5rem; padding-inline: .5rem; font-size: var(--text-small); }
+  .header-tool { min-width: 2.18rem; min-height: 2.5rem; padding-inline: .35rem; }
+  .header-nav-item { min-height: 2.4rem; padding-inline: .48rem; font-size: var(--text-small); }
+  .header-account-toggle { min-height: 2.5rem; padding-inline: .3rem; }
+  .header-account-toggle .fa-chevron-down { display: none; }
+  .header-shopping { position: static; }
+  .header-shopping > .header-popover { right: .45rem; top: calc(100% + .38rem); max-width: calc(100% - .9rem); }
+}
+@media (max-width: 370px) {
+  .header-sell { min-width: 2.5rem; }
+  .header-sell-label { display: none; }
+}

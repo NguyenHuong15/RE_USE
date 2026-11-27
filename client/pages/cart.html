@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giỏ hàng | REUSE</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/header.css">
+  <link rel="stylesheet" href="/css/footer.css">
+  <link rel="stylesheet" href="/css/shopping.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container content-pad shopping-shell" data-shopping-page="cart" aria-labelledby="shopping-title">
+    <nav class="desk-nav" aria-label="Mua hàng">
+      <a href="/pages/cart.html" aria-current="page">Giỏ hàng</a>
+      <a href="/pages/orders.html">Đơn mua</a>
+    </nav>
+    <header class="desk-heading section-heading">
+      <h1 class="page-title" id="shopping-title">Giỏ hàng</h1>
+      <a class="btn btn-outline" href="/pages/products.html">Xem thêm sản phẩm</a>
+    </header>
+    <div class="shopping-layout">
+      <aside id="cart-summary" class="shopping-summary" aria-labelledby="cart-summary-title" hidden>
+        <h2 id="cart-summary-title">Tạm tính</h2>
+        <div class="shopping-subtotal"><span id="cart-summary-count"></span><strong id="cart-summary-total"></strong></div>
+        <p>Chọn giao hàng, voucher và phương thức thanh toán riêng cho từng món.</p>
+      </aside>
+      <section aria-label="Sản phẩm trong giỏ">
+        <div id="shopping-state" class="shopping-state" role="status">Đang tải giỏ hàng…</div>
+        <ul id="shopping-list" class="shopping-list"></ul>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/shopping.js"></script>
+</body>
+</html>

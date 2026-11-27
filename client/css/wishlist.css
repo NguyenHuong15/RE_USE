@@ -1,0 +1,7 @@
+.tv5-feedback, .tv5-state { margin-block: .8rem; color: var(--color-muted); }
+.tv5-feedback:empty { display: none; }
+.tv5-feedback { padding: .75rem; border-radius: .6rem; background: var(--color-success-light); color: var(--color-success); }
+.tv5-feedback[data-error="true"] { background: var(--color-danger-light); color: var(--color-danger); }
+.wishlist-item { min-width: 0; display: grid; }
+.wishlist-empty h2 { font-size: 1.85rem; color: var(--color-text); }
+.wishlist-empty p { margin: .65rem 0 .9rem; }

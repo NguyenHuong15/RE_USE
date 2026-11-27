@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chợ đồ cũ | REUSE</title>
+  <meta name="description" content="Mua bán đồ cũ trên REUSE. Tìm những món mới đăng hoặc trao lại những món ít dùng.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/header.css">
+  <link rel="stylesheet" href="/css/footer.css">
+  <link rel="stylesheet" href="/css/home.css">
+</head>
+<body class="home-page silk-page">
+  <header id="site-header"></header>
+
+  <main>
+    <section class="container home-showroom" aria-labelledby="home-title">
+      <div class="home-feature">
+        <div class="home-pitch">
+          <h1 id="home-title">Đồ cũ.<br><span>Có gu.</span></h1>
+          <p>Tìm món đồ hợp gu. Trao lại những món bạn ít dùng.</p>
+          <div class="home-actions">
+            <a class="btn btn-primary" href="#lineup">Xem món mới đăng</a>
+            <a class="btn btn-outline" href="/pages/sell.html">Đăng bán</a>
+          </div>
+        </div>
+        <div class="home-display" aria-hidden="true">
+          <img src="/images/reuse-retro-camera.webp" width="1000" height="662" alt="" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+    <section class="container content-pad home-lineup" id="lineup" aria-labelledby="lineup-title">
+      <header class="section-heading">
+        <h2 class="section-title" id="lineup-title">Mới lên kệ</h2>
+        <a class="btn btn-outline" href="/pages/products.html?sort=newest">Xem cả chợ</a>
+      </header>
+      <div class="lineup-grid" id="home-products-grid" aria-live="polite"></div>
+    </section>
+    <section class="container home-categories" id="categories" aria-labelledby="category-title">
+      <h2 class="section-title" id="category-title">Chọn theo danh mục</h2>
+      <div class="category-grid" id="category-container"></div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/wishlist.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>

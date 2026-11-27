@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tạo tài khoản | REUSE</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/header.css">
+  <link rel="stylesheet" href="/css/footer.css">
+  <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body class="account-entry">
+  <header id="site-header"></header>
+
+  <main class="container content-pad">
+    <div class="auth-layout">
+      <section class="auth-card" aria-labelledby="auth-title">
+        <nav class="auth-tabs" aria-label="Tài khoản">
+          <a href="/pages/login.html">Đăng nhập</a>
+          <a href="/pages/register.html" aria-current="page">Đăng ký</a>
+        </nav>
+        <h1 id="auth-title" class="page-title">Tạo tài khoản</h1>
+        <div id="auth-message" class="auth-alert" role="status"></div>
+        <form id="register-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="full_name">Họ và tên</label>
+            <input id="full_name" name="full_name" class="form-input" type="text" autocomplete="name" placeholder="Nguyễn Văn A" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="email">Email</label>
+            <input id="email" name="email" class="form-input" type="email" autocomplete="email" placeholder="ban@example.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="phone">Số điện thoại (không bắt buộc)</label>
+            <input id="phone" name="phone" class="form-input" type="tel" autocomplete="tel">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="password">Mật khẩu</label>
+            <input id="password" name="password" class="form-input" type="password" autocomplete="new-password" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="confirm_password">Xác nhận mật khẩu</label>
+            <input id="confirm_password" name="confirm_password" class="form-input" type="password" autocomplete="new-password" required>
+          </div>
+          <button type="submit" id="submit-btn" class="btn btn-primary btn-auth">Đăng ký</button>
+        </form>
+      </section>
+      <div class="auth-visual" aria-hidden="true">
+        <img src="/images/reuse-retro-camera.webp" width="1000" height="662" alt="">
+        <span>REUSE</span>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

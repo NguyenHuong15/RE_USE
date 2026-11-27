@@ -1,0 +1,6 @@
+*, *::before, *::after { box-sizing: border-box; }
+:where(body, h1, h2, h3, h4, p, dd, dl, ul, ol, figure, fieldset) { margin: 0; }
+:where(ul, ol, fieldset) { padding: 0; }
+:where(ul, ol) { list-style: none; }
+fieldset { min-inline-size: 0; border: 0; }
+[hidden] { display: none !important; }
