@@ -20,6 +20,19 @@
 .home-display img { width: min(100%, 39rem); filter: drop-shadow(0 1.75rem 1.1rem #193c2359); animation: camera-arrival .7s cubic-bezier(.2,.8,.2,1) both; }
 @keyframes camera-arrival { from { transform: translateY(1.6rem) rotate(-5deg); opacity: .62; } }
 .home-lineup { padding-top: clamp(1.8rem, 4.5vw, 4.5rem); padding-bottom: clamp(2rem, 6vw, 4.75rem); background: var(--color-bg); border-radius: var(--radius-large) var(--radius-large) 0 0; }
+.home-lineup .lineup-grid {
+  --lineup-columns: 4;
+  --lineup-gap: clamp(.8rem, 1.5vw, 1.45rem);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lineup-gap);
+}
+.home-lineup .lineup-grid > .product-card {
+  /* Leave room for rounding before flex-grow distributes the remaining width. */
+  flex: 1 0 calc((100% + var(--lineup-gap)) / var(--lineup-columns) - var(--lineup-gap) - 1px);
+}
+.home-lineup .product-card__image-link { max-height: 22rem; }
+.home-lineup .lineup-grid > .empty-state { flex-basis: 100%; }
 .home-categories { padding-block: 0 clamp(3rem, 7vw, 6rem); }
 .home-categories h2 { margin-bottom: 1.1rem; }
 .category-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .65rem; }
@@ -28,12 +41,14 @@
 .category-icon { display: inline-grid; flex: 0 0 2.45rem; place-items: center; height: 2.45rem; border-radius: .65rem; background: var(--color-primary-light); color: var(--color-primary-dark); }
 .category-name { overflow-wrap: anywhere; }
 
+@media (max-width: 950px) { .home-lineup .lineup-grid { --lineup-columns: 3; } }
 @media (max-width: 800px) { .home-pitch h1 { font-size: clamp(3.55rem, 12vw, 6.8rem); } }
 @media (max-width: 650px) {
   .home-feature { grid-template-columns: 1fr; gap: 1.2rem; min-height: 0; }
   .home-feature::after { inset: 54% 2.5% 7%; }
   .home-display img { width: min(100%, 26rem); }
   .home-pitch h1 { font-size: clamp(3.75rem, 16.4vw, 6.5rem); }
+  .home-lineup .lineup-grid { --lineup-columns: 2; }
   .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 420px) {
