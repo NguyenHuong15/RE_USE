@@ -1,6 +1,7 @@
 services:
   - type: web
     name: reuse-marketplace
+    branch: main
     runtime: node
     region: singapore
     plan: free

@@ -1,0 +1,11 @@
+.privacy-document { max-width: 58rem; }
+.privacy-home { display: inline-block; margin-bottom: 1.25rem; color: var(--color-primary-dark); font: 800 1.8rem/1 var(--font-display); }
+.privacy-document article { padding: clamp(1.25rem, 4vw, 3rem); }
+.privacy-document h1 { margin-bottom: 1.15rem; font-size: clamp(2rem, 6vw, 3.75rem); line-height: 1.06; }
+.privacy-document h2 { margin: 1.65rem 0 .55rem; font-size: clamp(1.2rem, 4vw, 1.5rem); line-height: 1.25; }
+.privacy-document p + p { margin-top: .8rem; }
+.privacy-document :is(ul, ol) { padding-inline-start: 1.4rem; }
+.privacy-document ul { list-style: disc; }
+.privacy-document ol { list-style: decimal; }
+.privacy-document li + li { margin-top: .55rem; }
+.privacy-document article a { color: var(--color-primary-dark); text-decoration: underline; text-underline-offset: .18em; overflow-wrap: anywhere; }

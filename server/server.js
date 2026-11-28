@@ -29,6 +29,7 @@ app.use(express.urlencoded({ extended: true }));
 
 // File tĩnh
 app.use("/uploads", express.static(require("./config/uploads")));
+app.use(require("./routes/privacyRoutes"));
 app.use(express.static(path.join(__dirname, "..", "client")));
 
 // Chống dò mật khẩu / spam đăng ký

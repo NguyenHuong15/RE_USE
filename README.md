@@ -47,6 +47,8 @@ Thêm tài khoản thử vào danh sách Test users của Google khi ứng dụn
 
 Lần đăng nhập đầu tiên sẽ tạo tài khoản mới nếu email chưa có trên REUSE. Nếu email đã đăng ký bằng mật khẩu, xác nhận mật khẩu REUSE một lần để liên kết. Server tự tạo bảng `user_oauth_accounts` khi hoàn tất xác thực lần đầu.
 
+Khi chuẩn bị phát hành ứng dụng Facebook Login, đặt `REUSE_PRIVACY_OPERATOR` và `REUSE_PRIVACY_EMAIL` thành tên chủ thể vận hành và hộp thư hỗ trợ được phép công khai. Trên Meta, dùng `<APP_URL>/privacy` cho chính sách quyền riêng tư và `<APP_URL>/data-deletion` cho hướng dẫn xóa dữ liệu. Hộp thư này cần được theo dõi để tiếp nhận và xác minh yêu cầu.
+
 ## Chạy test
 ```
 npm test
