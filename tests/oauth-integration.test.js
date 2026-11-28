@@ -107,4 +107,11 @@ test('Google và Facebook tạo phiên REUSE và liên kết tài khoản qua m�
   const cancelledLocation = new URL(cancelled.headers.get('location'), baseUrl);
   assert.equal(cancelledLocation.searchParams.get('next'), next);
   assert.match(cancelledLocation.searchParams.get('oauth_error'), /hủy đăng nhập bằng Google/);
+
+  const privacy = await request('/privacy');
+  assert.equal(privacy.status, 200);
+  assert.match(await privacy.text(), /REUSE Marketplace/);
+  const dataDeletion = await request('/data-deletion');
+  assert.equal(dataDeletion.status, 200);
+  assert.match(await dataDeletion.text(), /support@reuse\.vn/);
 });

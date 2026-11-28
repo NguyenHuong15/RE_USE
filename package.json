@@ -9,6 +9,9 @@
     "demo": "node server/demo/start.js",
     "test": "node --test",
     "db:init": "node database/init-render.js",
+    "db:migrate": "node database/migrate.js migrate",
+    "db:migrate:info": "node database/migrate.js info",
+    "db:migrate:validate": "node database/migrate.js validate",
     "seed:passwords": "node database/set-seed-passwords.js"
   },
   "dependencies": {

@@ -149,3 +149,39 @@ test('oauthService: fetchOAuthProfile đổi code lấy thông tin Google & Face
   });
 });
 
+test('oauthService: lỗi từ Meta/Google giữ providerError để ghi log chẩn đoán', async () => {
+  const failingFetch = async () => ({
+    ok: false,
+    status: 400,
+    json: async () => ({
+      error: {
+        message: 'Error validating client secret.',
+        type: 'OAuthException',
+        code: 1,
+        error_subcode: 99
+      }
+    })
+  });
+
+  await assert.rejects(
+    oauthService.fetchOAuthProfile({
+      provider: 'facebook',
+      code: 'bad-code',
+      redirectUri: 'https://reuse-marketplace.onrender.com/api/auth/oauth/facebook/callback',
+      config: { clientId: 'fbid', clientSecret: 'badsec' },
+      fetchImpl: failingFetch
+    }),
+    (err) => {
+      assert.equal(err.status, 502);
+      assert.deepEqual(err.providerError, {
+        httpStatus: 400,
+        code: 1,
+        subcode: 99,
+        type: 'OAuthException',
+        message: 'Error validating client secret.'
+      });
+      return true;
+    }
+  );
+});
+

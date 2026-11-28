@@ -1,7 +1,6 @@
 services:
   - type: web
     name: reuse-marketplace
-    branch: main
     runtime: node
     region: singapore
     plan: free
@@ -25,3 +24,15 @@ services:
         sync: false
       - key: DB_SSL
         value: "true"
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: FACEBOOK_APP_ID
+        sync: false
+      - key: FACEBOOK_APP_SECRET
+        sync: false
+      - key: REUSE_PRIVACY_OPERATOR
+        value: "REUSE Marketplace"
+      - key: REUSE_PRIVACY_EMAIL
+        value: "support@reuse.vn"

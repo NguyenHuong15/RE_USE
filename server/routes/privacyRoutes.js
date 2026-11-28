@@ -17,14 +17,17 @@ function escapeHtml(value) {
   return value.replace(/[&<>"']/g, character => htmlEntities[character]);
 }
 
+const DEFAULT_PRIVACY_OPERATOR = 'REUSE Marketplace';
+const DEFAULT_PRIVACY_EMAIL = 'support@reuse.vn';
+
 for (const { url, title, view } of pages) {
   const content = readFileSync(path.join(views, view), 'utf8');
   router.get(url, (req, res) => {
-    const operator = process.env.REUSE_PRIVACY_OPERATOR?.trim();
-    const email = process.env.REUSE_PRIVACY_EMAIL?.trim();
-    if (!operator || !email || !/^[\w.+-]+@[a-z\d.-]+\.[a-z]{2,}$/i.test(email)) {
-      return res.status(503).set('Cache-Control', 'no-store').send('Thông tin liên hệ về quyền riêng tư đang được cập nhật.');
-    }
+    const operator = process.env.REUSE_PRIVACY_OPERATOR?.trim() || DEFAULT_PRIVACY_OPERATOR;
+    const rawEmail = process.env.REUSE_PRIVACY_EMAIL?.trim();
+    const email = rawEmail && /^[\w.+-]+@[a-z\d.-]+\.[a-z]{2,}$/i.test(rawEmail)
+      ? rawEmail
+      : DEFAULT_PRIVACY_EMAIL;
 
     const values = { TITLE: title, OPERATOR: escapeHtml(operator), EMAIL: escapeHtml(email) };
     const html = layout.replace('{{BODY}}', () => content)

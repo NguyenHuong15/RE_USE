@@ -149,7 +149,18 @@ async function fetchJson(url, options, fetchImpl = fetch) {
   const response = await fetchImpl(url, { ...options, signal: AbortSignal.timeout(10_000) });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
-    throw Object.assign(new Error('Không thể xác thực với nhà cung cấp. Vui lòng thử lại.'), { status: 502 });
+    const errObj = data && typeof data.error === 'object' ? data.error : null;
+    const providerError = {
+      httpStatus: response.status,
+      code: errObj?.code ?? null,
+      subcode: errObj?.error_subcode ?? null,
+      type: errObj?.type ?? (typeof data?.error === 'string' ? data.error : null),
+      message: data?.error_description || errObj?.message || null
+    };
+    throw Object.assign(
+      new Error('Không thể xác thực với nhà cung cấp. Vui lòng thử lại.'),
+      { status: 502, providerError }
+    );
   }
   return data;
 }

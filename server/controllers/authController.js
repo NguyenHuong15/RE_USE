@@ -350,7 +350,12 @@ const authController = {
       if (nextPath) params.set('next', nextPath);
       return res.redirect(`/pages/login.html?${params.toString()}`);
     } catch (error) {
-      if (!error.status) console.error(`OAuth ${provider} callback error:`, error.code || error.name);
+      if (!error.status || error.status >= 500) {
+        console.error(
+          `OAuth ${provider} callback error:`,
+          error.providerError || error.code || error.name
+        );
+      }
       return redirectToLoginWithError(
         res,
         error.status ? error.message : `Không thể đăng nhập bằng ${config.label}. Vui lòng thử lại.`,
