@@ -200,3 +200,17 @@ test("server chính dùng tài khoản, sản phẩm và lịch sử giao dịch
   assert.equal(JSON.parse(stored.snapshot).products[0][1].order.id, dashboard.orders[0].id);
   assert.equal((await api("GET", "/api/products/7")).json.data.status, "approved");
 });
+
+test("đổi email quản trị vô hiệu hóa phiên đăng nhập cũ", opts, async () => {
+  const unpublishedProduct = "/api/products/6";
+  assert.equal((await api("GET", unpublishedProduct, { token: tokens.admin })).status, 200);
+
+  await pool.query("UPDATE users SET email = ? WHERE email = ?", ["new-admin@reuse.vn", "admin@reuse.vn"]);
+  assert.equal((await api("GET", "/api/admin/stats", { token: tokens.admin })).status, 401);
+  assert.equal((await api("GET", unpublishedProduct, { token: tokens.admin })).status, 404);
+
+  const login = await api("POST", "/api/auth/login", { body: { email: "new-admin@reuse.vn", password: "Admin@123" } });
+  assert.equal(login.status, 200);
+  assert.equal((await api("GET", "/api/admin/stats", { token: login.json.data.token })).status, 200);
+  assert.equal((await api("GET", unpublishedProduct, { token: login.json.data.token })).status, 200);
+});

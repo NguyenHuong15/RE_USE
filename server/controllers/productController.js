@@ -23,6 +23,7 @@ const path = require("path");
 const jwt = require("jsonwebtoken");
 const Product = require("../models/Product");
 const Category = require("../models/Category");
+const User = require("../models/User");
 
 // ---------------------------------------------------------------- Hằng số (khớp Biên bản tuần 1)
 const CONDITIONS = ["new", "like_new", "good", "fair"];
@@ -177,22 +178,26 @@ function pagination(page, limit, total) {
  * Đọc người dùng từ header Authorization MÀ KHÔNG bắt buộc đăng nhập (dùng cho route công khai).
  * Token thiếu/sai/hết hạn -> coi như khách (null). Route cần đăng nhập vẫn dùng verifyToken của TV2.
  */
-function getOptionalUser(req) {
+async function getOptionalUser(req) {
   const header = (req.headers && req.headers.authorization) || "";
   const match = /^Bearer\s+(\S+)$/i.exec(header);
   if (!match) return null;
+  let payload;
   try {
-    const payload = jwt.verify(match[1], process.env.JWT_SECRET);
-    const id = payload && Number(payload.id);
-    return id ? { id, role: payload.role } : null;
+    payload = jwt.verify(match[1], process.env.JWT_SECRET);
   } catch (err) {
     return null;
   }
+  const id = Number(payload?.id);
+  if (!Number.isSafeInteger(id) || id <= 0) return null;
+  const user = await User.findById(id);
+  return user?.status === "active" && user.email === payload.email ? user : null;
 }
 
 /** Ai được xem tin này? approved/sold: mọi người. Trạng thái khác: chủ tin và admin. */
-function canView(product, user) {
+async function canView(product, req) {
   if (product.status === "approved" || product.status === "sold") return true;
+  const user = await getOptionalUser(req);
   return !!user && (user.id === product.user_id || user.role === "admin");
 }
 
@@ -358,7 +363,7 @@ exports.getById = handle("getById", async (req, res) => {
 
   const row = await Product.findById(id);
   // Tin chưa duyệt với người không có quyền -> 404 (không để lộ là tin có tồn tại)
-  if (!row || !canView(row, getOptionalUser(req))) return fail(res, 404, "Không tìm thấy sản phẩm");
+  if (!row || !await canView(row, req)) return fail(res, 404, "Không tìm thấy sản phẩm");
 
   return res.json({ success: true, data: Product.toDetail(row, await Product.findImages(id)) });
 });
