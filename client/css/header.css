@@ -1,4 +1,12 @@
-.site-header { position: sticky; top: 0; z-index: 1000; padding-block: clamp(.5rem, 1.25vw, 1.1rem); padding-inline: var(--gutter); }
+body { padding-block-start: var(--site-header-height, 0px); }
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1000;
+  padding-block: clamp(.5rem, 1.25vw, 1.1rem);
+  padding-inline: var(--gutter);
+}
 .header-inner {
   width: min(100%, calc(var(--page-width) - 2 * var(--gutter))); margin-inline: auto; padding: .65rem clamp(.7rem, 1.8vw, 1.6rem);
   display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: .5rem 1rem;
