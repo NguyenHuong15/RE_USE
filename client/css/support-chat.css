@@ -7,7 +7,7 @@
   z-index: 1200;
   right: var(--chat-right);
   bottom: var(--chat-bottom);
-  font: 400 .825rem/1.48 var(--font-family);
+  font: 400 .85rem/1.5 var(--font-family);
 }
 
 .support-chat__launcher {
@@ -57,8 +57,8 @@
   bottom: calc(100% + .55rem);
   display: flex;
   flex-direction: column;
-  width: min(20rem, calc(100vw - var(--chat-right) - max(var(--chat-gap), env(safe-area-inset-left))));
-  height: min(24rem, 60dvh, calc(100dvh - 3.3rem - var(--chat-bottom) - var(--chat-gap)));
+  width: min(21.75rem, calc(100vw - var(--chat-right) - max(var(--chat-gap), env(safe-area-inset-left))));
+  height: min(27rem, 71dvh, calc(100dvh - 3.3rem - var(--chat-bottom) - var(--chat-gap)));
   overflow: hidden;
   border: var(--line);
   border-radius: 1.05rem;
@@ -231,6 +231,6 @@
 @media (max-height: 460px) {
   .support-chat__panel {
     bottom: 0;
-    height: min(24rem, 72dvh, calc(100dvh - var(--chat-bottom) - var(--chat-gap)));
+    height: min(27rem, 76dvh, calc(100dvh - var(--chat-bottom) - var(--chat-gap)));
   }
 }
