@@ -19,6 +19,7 @@ const pool = require("./config/database");
 const { securityHeaders, createRateLimiter } = require("./middleware/securityMiddleware");
 
 const app = express();
+if (process.env.RENDER === "true") app.set("trust proxy", 1);
 app.disable("x-powered-by");
 app.use(securityHeaders);
 // Frontend và API cùng origin nên mặc định KHÔNG mở CORS; cần thì đặt CORS_ORIGIN=http://a.com,http://b.com
