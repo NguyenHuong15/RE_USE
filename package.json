@@ -8,6 +8,7 @@
     "dev": "nodemon server/server.js",
     "demo": "node server/demo/start.js",
     "test": "node --test",
+    "db:init": "node database/init-render.js",
     "seed:passwords": "node database/set-seed-passwords.js"
   },
   "dependencies": {

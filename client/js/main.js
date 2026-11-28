@@ -106,10 +106,8 @@ function renderProductCard(product, isWishlisted = false) {
       </div>
       <div class="product-card__body">
         <a class="product-card__name" href="${detail}" title="${name}">${name}</a>
-        <div>
-          <p class="product-card__price">${formatPrice(product.price)}</p>
-          <p class="product-card__meta">${location}</p>
-        </div>
+        <p class="product-card__price">${formatPrice(product.price)}</p>
+        <p class="product-card__meta">${location}</p>
         <a href="${detail}" class="btn btn-primary btn-icon product-card__jump" aria-label="Xem ${name}">
           <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
         </a>
@@ -443,4 +441,9 @@ document.addEventListener('DOMContentLoaded', () => {
   setupSearchShortcut();
   renderDemoHeaderLinks();
   renderDemoFooterLinks();
+  if (location.pathname !== '/pages/admin.html') {
+    import('/js/support-chat.js')
+      .then(({ mountSupportChat }) => mountSupportChat({ loadConfig: loadReuseDemoConfig, formatPrice }))
+      .catch(error => console.error('Không tải được trợ lý REUSE:', error));
+  }
 });

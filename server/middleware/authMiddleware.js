@@ -31,7 +31,7 @@ const verifyToken = async (req, res, next) => {
   try {
     // require lười để test có thể thay pool giả
     const pool = require('../config/database');
-    const [rows] = await pool.query('SELECT status FROM users WHERE id = ? LIMIT 1', [decoded.id]);
+    const [rows] = await pool.query('SELECT email, status FROM users WHERE id = ? LIMIT 1', [decoded.id]);
     if (!rows.length) {
       return res.status(401).json({ success: false, message: 'Tài khoản không còn tồn tại.' });
     }
@@ -40,6 +40,9 @@ const verifyToken = async (req, res, next) => {
         success: false,
         message: 'Tài khoản của bạn đã bị khóa. Vui lòng liên hệ quản trị viên.'
       });
+    }
+    if (decoded.email !== rows[0].email) {
+      return res.status(401).json({ success: false, message: 'Phiên đăng nhập đã hết hiệu lực. Vui lòng đăng nhập lại.' });
     }
   } catch (error) {
     console.error('[verifyToken] Không kiểm tra được tài khoản:', error);

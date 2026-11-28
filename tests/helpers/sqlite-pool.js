@@ -25,7 +25,8 @@ function createSqlitePool() {
   }
 
   function run(sql, params = []) {
-    sql = sql.replace(/\bFOR UPDATE\b/g, "").replace(/\bENGINE=InnoDB\b/g, "");
+    sql = sql.replace(/\bFOR UPDATE\b/g, "").replace(/\bENGINE=InnoDB\b/g, "")
+      .replace(/\s+COLLATE utf8mb4_unicode_ci\b/g, "");
     params = params.map((v) => (typeof v === "boolean" ? Number(v) : v === undefined ? null : v));
     const st = db.prepare(sql);
     if (/^\s*(SELECT|WITH)/i.test(sql)) return [st.all(...params).map((r) => ({ ...r })), []];

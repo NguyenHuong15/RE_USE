@@ -15,6 +15,19 @@ Website mua bán đồ cũ (HTML, CSS, JS, Node.js, Express, MySQL).
 6. `npm run dev` rồi mở http://localhost:3000
 7. Kiểm tra kết nối DB: http://localhost:3000/api/health (phải thấy `"database":"connected"`)
 
+## Triển khai trên Render
+
+1. Tạo một cơ sở dữ liệu MySQL từ xa hoặc dùng [TiDB Cloud Starter tương thích MySQL](https://docs.pingcap.com/tidbcloud/create-tidb-cluster-serverless/?plan=starter) với mức chi tiêu `0`. Với TiDB, chọn kết nối **Public**, dùng cổng `4000` và database `test`.
+2. Trong [Render Dashboard](https://dashboard.render.com/), chọn **New → Blueprint**, kết nối repo và chọn nhánh chứa `render.yaml`.
+3. Điền `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD` và `DB_NAME` theo thông tin kết nối. Render tự sinh `JWT_SECRET` và bật TLS cho database. Nếu nhà cung cấp dùng CA riêng, thêm toàn bộ nội dung PEM vào biến `DB_SSL_CA` trong **Environment** của dịch vụ.
+4. Tạo Blueprint. Khi dịch vụ báo **Live**, mở URL Render và kiểm tra `/api/health` trả về `"database":"connected"`.
+
+Khi khởi động, app tạo các bảng còn thiếu và thêm danh mục mặc định nếu bảng danh mục đang trống. Để tạo tài khoản quản trị, đặt `REUSE_ADMIN_EMAIL` và `REUSE_ADMIN_PASSWORD` trong **Environment** của dịch vụ rồi deploy lại. Dùng mật khẩu riêng từ 12 ký tự, tối đa 72 byte. Sau khi đăng nhập thành công, có thể xóa hai biến này trên Render.
+
+Để bật Google hoặc Facebook, thêm cặp biến OAuth bên dưới vào **Environment** và đăng ký callback theo URL HTTPS của Render. Chỉ cần đặt `APP_URL` khi dùng tên miền riêng.
+
+Ảnh đăng và ảnh đại diện mới trên gói Free có thể mất sau khi dịch vụ khởi động lại hoặc deploy lại. Để lưu ảnh lâu dài với cấu hình hiện tại, dùng gói có [persistent disk](https://render.com/docs/disks), gắn đĩa ở `/var/data` và đặt `REUSE_UPLOAD_DIR=/var/data/uploads` trước khi nhận ảnh.
+
 ## Các trang chính
 - Trang chủ: http://localhost:3000/
 - Các trang con nằm trong `/pages/`, ví dụ http://localhost:3000/pages/login.html
