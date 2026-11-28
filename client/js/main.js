@@ -243,7 +243,6 @@ function renderFooter() {
         <p>&copy; 2026 REUSE</p>
         <div class="footer-links">
           <a href="mailto:support@reuse.vn">support@reuse.vn</a>
-          <a href="tel:19006868">1900 6868</a>
           <a href="https://zalo.me/g/dzw3go8cvt9cfyjgblin" target="_blank" rel="noopener noreferrer">Nhóm Zalo</a>
         </div>
       </div>
