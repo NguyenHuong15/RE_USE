@@ -37,8 +37,13 @@ test("TV5 SQL runs against the existing schema and seed in an isolated MySQL dat
     // Chỉ nối module TV5 vào DB tạm trong tiến trình test này.
     const databasePath = require.resolve("../server/config/database");
     require.cache[databasePath] = { id: databasePath, filename: databasePath, loaded: true, exports: connection };
+    const Product = require("../server/models/Product");
     const Wishlist = require("../server/models/Wishlist");
     const userController = require("../server/controllers/userController");
+    await connection.query("ALTER TABLE products MODIFY name VARCHAR(200) COLLATE utf8mb4_bin NOT NULL");
+    const { rows: searchMatches } = await Product.findAll({ search: "ao KHOAC", status: "approved", page: 1, limit: 5 });
+    assert.deepEqual(searchMatches.map(product => product.id), [3]);
+
     const [insert] = await connection.query("INSERT INTO products (user_id, category_id, name, price, `condition`, location, status) VALUES (?, ?, ?, ?, ?, ?, ?)",
       [2, 1, "TV5 contract product", 123456.78, "good", "Hà Nội", "approved"]);
     const productId = insert.insertId;

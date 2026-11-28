@@ -443,4 +443,9 @@ document.addEventListener('DOMContentLoaded', () => {
   setupSearchShortcut();
   renderDemoHeaderLinks();
   renderDemoFooterLinks();
+  if (location.pathname !== '/pages/admin.html') {
+    import('/js/support-chat.js')
+      .then(({ mountSupportChat }) => mountSupportChat({ loadConfig: loadReuseDemoConfig, formatPrice }))
+      .catch(error => console.error('Không tải được trợ lý REUSE:', error));
+  }
 });

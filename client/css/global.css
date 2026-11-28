@@ -1,5 +1,6 @@
 @import url('/css/fonts.css');
 @import url('/css/reset.css');
+@import url('/css/support-chat.css');
 
 html { scroll-padding-top: calc(var(--site-header-height, 80px) + 1rem); }
 body { min-height: 100vh; display: flex; flex-direction: column; background: var(--color-bg); font: 400 1rem/1.55 var(--font-family); color: var(--color-text); }

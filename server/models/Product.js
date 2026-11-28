@@ -116,7 +116,7 @@ async function findAll(filters = {}) {
   if (filters.search) {
     const words = String(filters.search).split(/\s+/).filter(Boolean).slice(0, MAX_SEARCH_WORDS);
     for (const word of words) {
-      where.push("p.name LIKE ? ESCAPE '!'");
+      where.push("p.name COLLATE utf8mb4_unicode_ci LIKE ? ESCAPE '!'");
       params.push("%" + escapeLike(word) + "%");
     }
   }
