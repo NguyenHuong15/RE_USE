@@ -17,9 +17,9 @@ Website mua bán đồ cũ (HTML, CSS, JS, Node.js, Express, MySQL).
 
 ## Triển khai trên Render
 
-1. Tạo một cơ sở dữ liệu MySQL từ xa. Với [Aiven for MySQL Free](https://aiven.io/docs/products/mysql/concepts/mysql-free-tier), có thể dùng database `defaultdb` của dịch vụ.
+1. Tạo một cơ sở dữ liệu MySQL từ xa hoặc dùng [TiDB Cloud Starter tương thích MySQL](https://docs.pingcap.com/tidbcloud/create-tidb-cluster-serverless/?plan=starter) với mức chi tiêu `0`. Với TiDB, chọn kết nối **Public**, dùng cổng `4000` và database `test`.
 2. Trong [Render Dashboard](https://dashboard.render.com/), chọn **New → Blueprint**, kết nối repo và chọn nhánh chứa `render.yaml`.
-3. Điền `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD` và `DB_NAME` theo thông tin kết nối MySQL. Với Aiven, tải CA trong phần thông tin kết nối và dán toàn bộ nội dung PEM vào `DB_SSL_CA`. Render tự sinh `JWT_SECRET`.
+3. Điền `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD` và `DB_NAME` theo thông tin kết nối. Render tự sinh `JWT_SECRET` và bật TLS cho database. Nếu nhà cung cấp dùng CA riêng, thêm toàn bộ nội dung PEM vào biến `DB_SSL_CA` trong **Environment** của dịch vụ.
 4. Tạo Blueprint. Khi dịch vụ báo **Live**, mở URL Render và kiểm tra `/api/health` trả về `"database":"connected"`.
 
 Khi khởi động, app tạo các bảng còn thiếu và thêm danh mục mặc định nếu bảng danh mục đang trống. Để tạo tài khoản quản trị, đặt `REUSE_ADMIN_EMAIL` và `REUSE_ADMIN_PASSWORD` trong **Environment** của dịch vụ rồi deploy lại. Dùng mật khẩu riêng từ 12 ký tự, tối đa 72 byte. Sau khi đăng nhập thành công, có thể xóa hai biến này trên Render.
