@@ -1,7 +1,31 @@
-const { readFile } = require("node:fs/promises");
+const { mkdir, readFile, writeFile } = require("node:fs/promises");
 const path = require("node:path");
 const bcrypt = require("bcryptjs");
 const pool = require("../server/config/database");
+const uploadDir = require("../server/config/uploads");
+
+async function restorePreservedUploads() {
+  let files;
+  try {
+    [files] = await pool.query(`
+      SELECT image_url, contents
+      FROM render_preserved_uploads AS file
+      WHERE EXISTS (SELECT 1 FROM product_images WHERE image_url = file.image_url)
+         OR EXISTS (SELECT 1 FROM users WHERE avatar = file.image_url)
+    `);
+  } catch (error) {
+    if (error.code === "ER_NO_SUCH_TABLE") return;
+    throw error;
+  }
+
+  for (const file of files) {
+    const parts = /^\/uploads\/(products|avatars)\/([A-Za-z0-9_-]+\.(?:jpe?g|png|webp))$/.exec(file.image_url);
+    if (!parts || !Buffer.isBuffer(file.contents)) throw new Error("Ảnh lưu trên Render không hợp lệ.");
+    const directory = path.join(uploadDir, parts[1]);
+    await mkdir(directory, { recursive: true });
+    await writeFile(path.join(directory, parts[2]), file.contents);
+  }
+}
 
 async function ensureAdmin() {
   const email = (process.env.REUSE_ADMIN_EMAIL || "").trim().toLowerCase();
@@ -59,6 +83,7 @@ async function initialize() {
   }
 
   await ensureAdmin();
+  if (process.env.RENDER === "true") await restorePreservedUploads();
 }
 
 initialize()
