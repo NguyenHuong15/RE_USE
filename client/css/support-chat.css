@@ -52,13 +52,14 @@
 }
 
 .support-chat__panel {
+  --chat-panel-height: 29.5rem;
   position: absolute;
   right: 0;
   bottom: calc(100% + .55rem);
   display: flex;
   flex-direction: column;
-  width: min(22.25rem, calc(100vw - var(--chat-right) - max(var(--chat-gap), env(safe-area-inset-left))));
-  height: min(27.75rem, 73dvh, calc(100dvh - 3.3rem - var(--chat-bottom) - var(--chat-gap)));
+  width: min(24rem, calc(100vw - var(--chat-right) - max(var(--chat-gap), env(safe-area-inset-left))));
+  height: min(var(--chat-panel-height), 76dvh, calc(100dvh - 3.3rem - var(--chat-bottom) - var(--chat-gap)));
   overflow: hidden;
   border: var(--line);
   border-radius: 1.05rem;
@@ -231,6 +232,6 @@
 @media (max-height: 460px) {
   .support-chat__panel {
     bottom: 0;
-    height: min(27.75rem, 78dvh, calc(100dvh - var(--chat-bottom) - var(--chat-gap)));
+    height: min(var(--chat-panel-height), 78dvh, calc(100dvh - var(--chat-bottom) - var(--chat-gap)));
   }
 }
