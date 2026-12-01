@@ -26,7 +26,7 @@ Khi khởi động, app tạo các bảng còn thiếu và thêm danh mục mặ
 
 Để bật Google hoặc Facebook, thêm cặp biến OAuth bên dưới vào **Environment** và đăng ký callback theo URL HTTPS của Render. Chỉ cần đặt `APP_URL` khi dùng tên miền riêng.
 
-Ảnh đăng và ảnh đại diện mới trên gói Free có thể mất sau khi dịch vụ khởi động lại hoặc deploy lại. Để lưu ảnh lâu dài với cấu hình hiện tại, dùng gói có [persistent disk](https://render.com/docs/disks), gắn đĩa ở `/var/data` và đặt `REUSE_UPLOAD_DIR=/var/data/uploads` trước khi nhận ảnh.
+Từ migration V4, khi người bán thêm ảnh sản phẩm, ứng dụng lưu cả tệp vào MySQL. Nếu ổ đĩa thiếu tệp sau khi deploy, cùng đường dẫn ảnh sẽ trả về bản trong MySQL. Với tin cũ đã mất cả tệp và bản sao, người bán cần tải lại ảnh trong **Sửa tin**. Ảnh đại diện vẫn dùng thư mục uploads. Có thể đặt `REUSE_UPLOAD_DIR=/var/data/uploads` khi dùng ổ đĩa bền vững.
 
 ## Các trang chính
 - Trang chủ: http://localhost:3000/

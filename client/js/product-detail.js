@@ -41,14 +41,6 @@
     try { return localStorage.getItem("token"); } catch (e) { return null; }
   }
 
-  function currentUser() {
-    try {
-      var raw = localStorage.getItem("user");
-      var user = raw ? JSON.parse(raw) : null;
-      return user && typeof user === "object" ? user : null;
-    } catch (e) { return null; }
-  }
-
   function toast(message, type) {
     if (typeof showToast === "function") showToast(message, type);
     else console.warn("[product-detail.js]", message);
@@ -117,7 +109,7 @@
     if (p.status === "pending") {
       text = isOwner
         ? "Tin của bạn đang chờ quản trị viên duyệt. Hiện chỉ bạn và quản trị viên xem được tin này."
-        : "Tin này đang chờ duyệt (chỉ quản trị viên xem được).";
+        : "Tin đang chờ duyệt. Chủ tin và quản trị viên có thể xem.";
     } else if (p.status === "rejected") {
       text = isOwner
         ? "Tin của bạn đã bị từ chối. Hãy chỉnh sửa nội dung rồi gửi lại để được duyệt."
@@ -150,7 +142,7 @@
   }
 
   function render(p) {
-    var user = currentUser();
+    var user = sessionUser();
     var seller = p.seller || {};
     var isOwner = !!user && Number(user.id) === Number(seller.id);
     var images = (Array.isArray(p.images) ? p.images : [])
@@ -178,7 +170,8 @@
             "<div><dt>Tình trạng</dt><dd>" + esc(condition) + "</dd></div>" +
             "<div><dt>Khu vực</dt><dd>" + esc(p.location || "Chưa cập nhật") + "</dd></div>" +
           "</dl>" +
-          '<div class="detail__primary-actions"></div>' +
+          '<div class="detail__primary-actions">' +
+            (user?.role === "admin" ? '<a class="btn btn-primary" href="/pages/admin.html#products">Quản lý sản phẩm</a>' : "") + '</div>' +
           '<div class="detail__quick-actions">' + actionsHtml(p, isOwner) + "</div>" +
           (!isOwner && p.status === "approved"
             ? '<div class="detail__report-row"><button type="button" id="detail-report" class="detail__report">Báo cáo tin</button></div>' : "") +
@@ -201,7 +194,8 @@
     var row = root.querySelector(".detail__primary-actions");
     var quick = root.querySelector(".detail__quick-actions");
     if (!row || !quick) return;
-    var isSeller = Number(currentUser()?.id) === Number(product.seller?.id);
+    var user = sessionUser();
+    var isSeller = Number(user?.id) === Number(product.seller?.id);
     var destination = "/pages/demo.html?id=" + encodeURIComponent(product.id);
     var primary = document.createElement("a");
     primary.className = "btn btn-primary";
@@ -211,9 +205,10 @@
     communication.className = "detail__quick";
     communication.href = destination + "#communication";
     communication.innerHTML = '<i class="fa-regular fa-comment-dots" aria-hidden="true"></i> Chat / Bình luận';
-    row.append(primary);
+    var canBuy = user?.role !== "admin";
+    if (canBuy || isSeller) row.append(primary);
     quick.append(communication);
-    if (!isSeller && product.status === "approved") {
+    if (canBuy && !isSeller && product.status === "approved") {
       try {
         var state = (await apiFetch("/demo/products/" + encodeURIComponent(product.id) + "/public")).data;
         if (seq !== loadSeq) return;
@@ -237,6 +232,7 @@
     var counter = document.getElementById("gallery-counter");
     var thumbs = root.querySelectorAll(".gallery__thumb");
     var index = 0;
+    var failed = new Set();
 
     function show(i) {
       index = (i + images.length) % images.length;
@@ -257,6 +253,14 @@
       var target = e.target;
       if (!target || target.tagName !== "IMG") return;
       if (target === main) {
+        failed.add(index);
+        for (var offset = 1; offset < images.length; offset++) {
+          var nextIndex = (index + offset) % images.length;
+          if (!failed.has(nextIndex)) {
+            show(nextIndex);
+            return;
+          }
+        }
         main.hidden = true;
         placeholder.textContent = "Không tải được ảnh";
         placeholder.hidden = false;

@@ -110,6 +110,36 @@
   }
 
   // ------------------------------------------------------------------ Sản phẩm
+  $('products-table').addEventListener('error', async (event) => {
+    const photo = event.target;
+    if (!photo.matches('img[data-product-photo]')) return;
+    const productId = photo.dataset.productPhoto;
+    delete photo.dataset.productPhoto;
+    let alternatives = [];
+    try {
+      const { data } = await apiFetch('/products/' + encodeURIComponent(productId));
+      alternatives = [...new Set(data.images.map(image => imageUrl(image.image_url)))]
+        .filter(url => url && url !== photo.getAttribute('src'));
+    } catch { /* Giữ bảng kiểm duyệt dùng được khi chi tiết tin chưa tải được. */ }
+    function tryNextPhoto() {
+      if (!photo.isConnected) return;
+      const url = alternatives.shift();
+      if (url) {
+        photo.addEventListener('error', tryNextPhoto, { once: true });
+        photo.src = url;
+      } else {
+        const missing = document.createElement('span');
+        missing.className = 'admin-product__noimg';
+        missing.title = 'Không tải được ảnh của tin đăng';
+        missing.setAttribute('role', 'img');
+        missing.setAttribute('aria-label', missing.title);
+        missing.innerHTML = '<i class="fa-regular fa-image" aria-hidden="true"></i>';
+        photo.replaceWith(missing);
+      }
+    }
+    tryNextPhoto();
+  }, true);
+
   let productPage = 1;
   async function loadProducts(page) {
     productPage = page || 1;
@@ -135,7 +165,7 @@
           actions.push(`<button type="button" class="btn btn-danger btn-sm" data-act="delete" data-id="${p.id}" data-name="${esc(p.name)}">Xóa</button>`);
           return `<tr>
             <td data-label="Sản phẩm"><div class="admin-product">
-              ${img ? `<img src="${esc(img)}" alt="">` : '<span class="admin-product__noimg"><i class="fa-regular fa-image"></i></span>'}
+              ${img ? `<img src="${esc(img)}" data-product-photo="${Number(p.id)}" alt="">` : '<span class="admin-product__noimg"><i class="fa-regular fa-image"></i></span>'}
               <div><a href="/pages/product-detail.html?id=${Number(p.id)}" target="_blank" rel="noopener">${esc(p.name)}</a>
               <div class="admin-muted">${esc(p.category_name)} · ${esc((typeof CONDITION_LABELS !== 'undefined' && CONDITION_LABELS[p.condition]) || p.condition)}</div></div></div></td>
             <td data-label="Người bán">${esc(p.seller_name)}</td>

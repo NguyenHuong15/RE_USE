@@ -277,8 +277,8 @@
   function renderCheckoutActions(data, available) {
     const cart = byId("demo-cart-action");
     const offer = byId("demo-offer-action");
-    cart.hidden = !available || data.isSeller;
-    offer.hidden = !available || data.price <= 1;
+    cart.hidden = !available || data.isSeller || data.canBuy === false;
+    offer.hidden = !available || data.price <= 1 || (!data.isSeller && data.canBuy === false);
     cart.replaceChildren();
     if (!cart.hidden) cart.append(createDemoCartButton(currentProduct));
     offer.innerHTML = offer.hidden ? "" : me
@@ -308,6 +308,11 @@
     }
     if (data.sold) {
       node.innerHTML = '<p class="demo-muted">Tin này đã bán hoặc đã có đơn mua thử.</p>';
+      return;
+    }
+    if (data.canBuy === false) {
+      node.innerHTML = data.isSeller ? '<p class="demo-muted">Chưa có đơn mua cho tin của bạn.</p>'
+        : '<p class="demo-muted">Tài khoản quản trị viên không được mua sản phẩm.</p>';
       return;
     }
     const methods = (config.paymentMethods || []).filter(method => Object.hasOwn(paymentChoices, method));
@@ -415,7 +420,7 @@
   function renderOffers(data) {
     const card = byId("demo-offers-card");
     const offers = data.offers || [];
-    const canOffer = me && !data.isSeller && !data.sold && data.auction?.status !== "open";
+    const canOffer = me && data.canBuy !== false && !data.isSeller && !data.sold && data.auction?.status !== "open";
     const canChoosePreview = data.isSeller && acceptedOffers(data).length > 1 && !data.order;
     const visibleOfferId = acceptedOffer(data)?.id;
     const activeOffer = offers.find(offer => ["pending", "accepted"].includes(offer.status));
@@ -463,7 +468,7 @@
         <p data-auction-end="${Number(auction.endsAt)}"></p>
         ${data.isLeading ? "<p>Bạn đang dẫn đầu. Ví đã giữ tiền đặt giá.</p>" : ""}
         ${data.isSeller ? '<button class="btn btn-outline" type="button" data-demo-action="close-auction">Chốt phiên thử</button>' : ""}
-        ${me && !data.isSeller && nextBid <= 9999999999 ? `<form data-demo-form="bid" class="demo-row"><label>Giá đặt
+        ${me && data.canBuy !== false && !data.isSeller && nextBid <= 9999999999 ? `<form data-demo-form="bid" class="demo-row"><label>Giá đặt
           <input name="amount" type="number" min="${nextBid}" max="9999999999" step="1" value="${nextBid}" required></label>
           <button class="btn btn-primary" type="submit">Đặt giá</button></form>` : ""}
       </div>`;
@@ -588,7 +593,8 @@
       if (wantsCheckout) {
         if (data.sold !== tradeView.sold || data.auction?.status !== tradeView.auction?.status ||
             data.order?.id !== tradeView.order?.id || data.order?.status !== tradeView.order?.status ||
-            data.order?.paymentStatus !== tradeView.order?.paymentStatus || data.isSeller !== tradeView.isSeller) {
+            data.order?.paymentStatus !== tradeView.order?.paymentStatus || data.isSeller !== tradeView.isSeller ||
+            data.canBuy !== tradeView.canBuy) {
           await updatePage();
           return;
         }
@@ -720,7 +726,8 @@
     state.textContent = data.sold ? (product.status === "sold" ? "Đã bán" : "Đã có đơn thử")
       : data.auction?.status === "open" ? "Đang đấu giá" : "Đang mở bán";
     byId("demo-product-owner").hidden = !data.isSeller;
-    byId("demo-role").textContent = data.isSeller ? "Góc nhìn người bán" : me ? "Góc nhìn người mua" : "Giao dịch mô phỏng";
+    byId("demo-role").textContent = data.isSeller ? "Góc nhìn người bán" : data.canBuy === false ? "Quản trị viên" : me ? "Góc nhìn người mua" : "Giao dịch mô phỏng";
+    byId("demo-tab-checkout").textContent = data.canBuy === false ? "Giao dịch" : "Mua ngay";
     byId("demo-contact-label").textContent = data.isSeller ? "Chat với người mua" : "Chat với người bán";
     byId("demo-product-link").href = "/pages/product-detail.html?id=" + encodeURIComponent(product.id);
     if (galleryProduct !== product.id) byId("demo-offers-card").open = false;

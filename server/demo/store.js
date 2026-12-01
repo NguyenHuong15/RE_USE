@@ -36,6 +36,24 @@ function createMarketStore(pool, { isolated = false } = {}) {
     }
   }
 
+  // Một lượt đặt giá cũ có thể tự tạo đơn khi người bán chốt hoặc khi hết giờ.
+  async function releaseAdminBids(state, connection) {
+    const auctions = (state.products || []).map(([, item]) => item.auction)
+      .filter(auction => auction?.status === "open" && auction.leader);
+    if (!auctions.length) return;
+    const ids = [...new Set(auctions.map(auction => auction.leader.id))];
+    const [rows] = await connection.query(
+      `SELECT id FROM users WHERE role = 'admin' AND id IN (${ids.map(() => "?").join(", ")})`, ids
+    );
+    const admins = new Set(rows.map(row => row.id));
+    for (const auction of auctions) {
+      if (admins.has(auction.leader.id)) {
+        auction.leader = null;
+        auction.highestBid = 0;
+      }
+    }
+  }
+
   return async function withMarket(operation) {
     initialization ??= initialize().catch(error => {
       initialization = undefined;
@@ -49,6 +67,7 @@ function createMarketStore(pool, { isolated = false } = {}) {
       const state = JSON.parse(row.snapshot);
       const previous = JSON.stringify(state);
       const now = Date.now();
+      await releaseAdminBids(state, connection);
       await discardUnavailableAuctions(state, connection, now);
       const market = createMarket(() => now, state);
       const result = await operation(market, connection);

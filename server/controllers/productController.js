@@ -202,8 +202,11 @@ async function canView(product, req) {
 }
 
 // ---------------------------------------------------------------- File ảnh
-function fileUrl(file) {
-  return UPLOAD_URL_PREFIX + (file.filename || path.basename(file.path));
+async function uploadedImage(file) {
+  return {
+    url: UPLOAD_URL_PREFIX + (file.filename || path.basename(file.path)),
+    contents: await fs.promises.readFile(filePath(file))
+  };
 }
 
 function filePath(file) {
@@ -380,7 +383,7 @@ exports.create = handle("create", (req, res) =>
     if (Object.keys(errors).length) return failReply(400, "Dữ liệu không hợp lệ", errors);
 
     // user_id luôn lấy từ token; status luôn là 'pending' (do model đặt) – bỏ qua mọi giá trị client gửi
-    const id = await Product.create({ ...values, user_id: req.user.id }, files.map(fileUrl));
+    const id = await Product.create({ ...values, user_id: req.user.id }, await Promise.all(files.map(uploadedImage)));
     return {
       status: 201,
       body: {
@@ -428,7 +431,7 @@ exports.update = handle("update", (req, res) =>
       return failReply(400, "Không có dữ liệu nào để cập nhật");
     }
 
-    await Product.update(id, values, removal.ids, files.map(fileUrl));
+    await Product.update(id, values, removal.ids, await Promise.all(files.map(uploadedImage)));
     await deleteImageFiles(removedUrls); // DB đã cập nhật xong mới xóa file cũ
 
     return {

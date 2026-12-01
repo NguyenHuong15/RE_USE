@@ -169,12 +169,19 @@ async function findImages(productId) {
   return rows;
 }
 
+async function insertImages(conn, productId, images) {
+  for (const { url, contents } of images) {
+    const [image] = await conn.query("INSERT INTO product_images (product_id, image_url) VALUES (?, ?)", [productId, url]);
+    await conn.execute("INSERT INTO product_image_files (image_id, contents) VALUES (?, ?)", [image.insertId, contents]);
+  }
+}
+
 /**
  * Tạo sản phẩm + ảnh trong 1 transaction. status luôn là 'pending'.
  * data: { user_id, category_id, name, description, price, condition, location }
  * Trả về id sản phẩm mới. Lỗi -> rollback rồi ném lại lỗi.
  */
-async function create(data, imageUrls) {
+async function create(data, images) {
   const conn = await pool.getConnection();
   try {
     await conn.beginTransaction();
@@ -184,9 +191,7 @@ async function create(data, imageUrls) {
       [data.user_id, data.category_id, data.name, data.description, data.price, data.condition, data.location]
     );
     const productId = result.insertId;
-    for (const url of imageUrls) {
-      await conn.query("INSERT INTO product_images (product_id, image_url) VALUES (?, ?)", [productId, url]);
-    }
+    await insertImages(conn, productId, images);
     await conn.commit();
     return productId;
   } catch (err) {
@@ -201,9 +206,9 @@ async function create(data, imageUrls) {
  * Sửa sản phẩm trong 1 transaction. Sửa nội dung LUÔN đưa tin về 'pending' (chờ admin duyệt lại).
  * fields: chỉ gồm các khóa trong UPDATABLE_COLUMNS (khóa khác bị bỏ qua).
  * removeImageIds: id ảnh cần xóa (đã được controller kiểm tra thuộc sản phẩm).
- * addImageUrls: đường dẫn ảnh mới.
+ * addImages: đường dẫn và nội dung ảnh mới.
  */
-async function update(id, fields, removeImageIds = [], addImageUrls = []) {
+async function update(id, fields, removeImageIds = [], addImages = []) {
   const sets = [];
   const params = [];
   for (const key of Object.keys(fields)) {
@@ -225,9 +230,7 @@ async function update(id, fields, removeImageIds = [], addImageUrls = []) {
         [id, ...removeImageIds]
       );
     }
-    for (const url of addImageUrls) {
-      await conn.query("INSERT INTO product_images (product_id, image_url) VALUES (?, ?)", [id, url]);
-    }
+    await insertImages(conn, id, addImages);
     await conn.commit();
   } catch (err) {
     try { await conn.rollback(); } catch (e) { /* bỏ qua */ }

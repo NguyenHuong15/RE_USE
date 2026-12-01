@@ -29,6 +29,20 @@ app.use(express.urlencoded({ extended: true }));
 
 // File tĩnh
 app.use("/uploads", express.static(require("./config/uploads")));
+app.get("/uploads/products/:filename", async (req, res, next) => {
+  const { filename } = req.params;
+  if (!/^[a-zA-Z0-9_-]+\.(?:jpe?g|png|webp)$/i.test(filename)) return next();
+  try {
+    const [[file]] = await pool.query(
+      "SELECT f.contents FROM product_image_files f JOIN product_images i ON i.id = f.image_id WHERE i.image_url = ? LIMIT 1",
+      ["/uploads/products/" + filename]
+    );
+    if (!file) return next();
+    res.type(path.extname(filename)).send(Buffer.from(file.contents));
+  } catch (error) {
+    next(error);
+  }
+});
 app.use(require("./routes/privacyRoutes"));
 app.use(express.static(path.join(__dirname, "..", "client")));
 

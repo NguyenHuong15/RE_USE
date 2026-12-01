@@ -8,15 +8,16 @@ const mysql = require('mysql2/promise');
 const { loadMigrations, splitSqlStatements, crc32, info, validate, migrate, HISTORY_TABLE } = require('../database/migrate');
 const { initialize } = require('../database/init-render');
 
-test('flyway: đọc đúng thứ tự V1, V2, V3 và tách câu lệnh SQL chuẩn', async () => {
+test('flyway: đọc đúng thứ tự V1–V4 và tách câu lệnh SQL chuẩn', async () => {
   const migrations = await loadMigrations();
   assert.deepEqual(
     migrations.map((m) => m.version),
-    ['1', '2', '3']
+    ['1', '2', '3', '4']
   );
   assert.equal(migrations[0].script, 'V1__init_schema.sql');
   assert.equal(migrations[1].script, 'V2__add_trade_and_oauth_tables.sql');
   assert.equal(migrations[2].script, 'V3__seed_sample_data.sql');
+  assert.equal(migrations[3].script, 'V4__store_product_image_files.sql');
 
   // Kiểm tra tách SQL không cắt nhầm dấu ; trong chuỗi hoặc comment
   const stmts = splitSqlStatements(`
@@ -35,7 +36,7 @@ test('flyway: đọc đúng thứ tự V1, V2, V3 và tách câu lệnh SQL chu�
 
 const runMysql = process.env.TV5_TEST_MYSQL === '1';
 
-test('flyway + init-render: chạy V1-V3 trên MySQL thật, ghi flyway_schema_history, an toàn khi DB có sẵn user và khi restart', { skip: !runMysql }, async (t) => {
+test('flyway + init-render: chạy V1–V4 trên MySQL thật, giữ dữ liệu khi restart', { skip: !runMysql }, async (t) => {
   require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
   const tempDb = `reuse_flyway_test_${Date.now()}`;
   const adminConn = await mysql.createConnection({
@@ -61,9 +62,9 @@ test('flyway + init-render: chạy V1-V3 trên MySQL thật, ghi flyway_schema_h
     await adminConn.end();
   });
 
-  // Bước 1: Chạy target=2 (chỉ V1 + V2), rồi tạo 1 user thật làm lệch AUTO_INCREMENT ID
+  // Bỏ qua dữ liệu mẫu nhưng vẫn tạo bảng lưu ảnh.
   const first = await initialize(pool, { skipSampleData: true });
-  assert.deepEqual(first.applied.map((m) => m.version), ['1', '2']);
+  assert.deepEqual(first.applied.map((m) => m.version), ['1', '2', '4']);
 
   await pool.query(
     "INSERT INTO users (full_name, email, password, role, status) VALUES ('Real User', 'real@example.com', 'hash', 'user', 'active')"
@@ -74,7 +75,8 @@ test('flyway + init-render: chạy V1-V3 trên MySQL thật, ghi flyway_schema_h
   assert.deepEqual(midInfo.map((r) => [r.version, r.state]), [
     ['1', 'Success'],
     ['2', 'Success'],
-    ['3', 'Pending']
+    ['3', 'Pending'],
+    ['4', 'Success']
   ]);
 
   // Bước 2: Chạy full initialize -> chỉ áp dụng V3
@@ -92,7 +94,7 @@ test('flyway + init-render: chạy V1-V3 trên MySQL thật, ghi flyway_schema_h
       (SELECT COUNT(*) FROM marketplace_trade_state) AS m,
       (SELECT COUNT(*) FROM ${HISTORY_TABLE} WHERE success = 1) AS h
   `);
-  assert.deepEqual(counts, { u: 5, c: 7, p: 7, i: 7, w: 3, r: 1, m: 1, h: 3 });
+  assert.deepEqual(counts, { u: 5, c: 7, p: 7, i: 7, w: 3, r: 1, m: 1, h: 4 });
 
   // Kiểm tra mật khẩu bcrypt thật hoạt động ngay từ V3 SQL
   const [[adminUser]] = await pool.query("SELECT password FROM users WHERE email = 'admin@reuse.vn'");
@@ -106,7 +108,7 @@ test('flyway + init-render: chạy V1-V3 trên MySQL thật, ghi flyway_schema_h
 
   // Bước 3: Validate OK & chạy lại lần nữa (giả lập Render restart) không áp dụng lại migration nào
   const valid = await validate(pool);
-  assert.deepEqual(valid, { valid: true, appliedCount: 3, totalFiles: 3 });
+  assert.deepEqual(valid, { valid: true, appliedCount: 4, totalFiles: 4 });
 
   const third = await migrate(pool);
   assert.deepEqual(third.applied, []);

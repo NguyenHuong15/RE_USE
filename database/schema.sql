@@ -14,6 +14,7 @@ USE reuse_marketplace;
 DROP TABLE IF EXISTS marketplace_trade_state; -- server tạo lại khi mở giao dịch
 DROP TABLE IF EXISTS reports;
 DROP TABLE IF EXISTS wishlists;
+DROP TABLE IF EXISTS product_image_files;
 DROP TABLE IF EXISTS product_images;
 DROP TABLE IF EXISTS products;
 DROP TABLE IF EXISTS categories;
@@ -59,6 +60,12 @@ CREATE TABLE product_images (
   product_id INT NOT NULL,
   image_url VARCHAR(255) NOT NULL,
   FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE
+);
+
+CREATE TABLE product_image_files (
+  image_id INT PRIMARY KEY,
+  contents MEDIUMBLOB NOT NULL,
+  FOREIGN KEY (image_id) REFERENCES product_images(id) ON DELETE CASCADE
 );
 
 CREATE TABLE wishlists (

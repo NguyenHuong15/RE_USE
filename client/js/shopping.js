@@ -98,6 +98,14 @@
 
   async function load() {
     const sequence = ++loadSequence;
+    if (isCart && sessionUser()?.role === 'admin') {
+      cart = [];
+      list.replaceChildren();
+      cartSummary.hidden = true;
+      showState('Tài khoản quản trị viên không được mua sản phẩm.',
+        '<a class="btn btn-outline" href="/pages/admin.html#products">Quản lý sản phẩm</a>');
+      return;
+    }
     const config = await loadReuseDemoConfig();
     if (sequence !== loadSequence) return;
     const userId = getDemoUserId();

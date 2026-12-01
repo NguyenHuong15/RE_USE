@@ -278,7 +278,7 @@ async function info(pool = defaultPool, { migrationsDir = DEFAULT_MIGRATIONS_DIR
   }
 }
 
-async function migrate(pool = defaultPool, { migrationsDir = DEFAULT_MIGRATIONS_DIR, target } = {}) {
+async function migrate(pool = defaultPool, { migrationsDir = DEFAULT_MIGRATIONS_DIR, target, skipSampleData = false } = {}) {
   const migrations = await loadMigrations(migrationsDir);
 
   return withMigrationLock(pool, async (conn) => {
@@ -309,6 +309,7 @@ async function migrate(pool = defaultPool, { migrationsDir = DEFAULT_MIGRATIONS_
 
     for (const m of migrations) {
       if (target && compareVersions(m.version, target) > 0) break;
+      if (skipSampleData && m.script === 'V3__seed_sample_data.sql') continue;
       if (appliedByVersion.has(m.version)) continue;
 
       const started = Date.now();

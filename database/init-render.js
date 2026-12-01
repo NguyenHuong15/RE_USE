@@ -61,8 +61,8 @@ async function ensureAdmin(pool) {
 
 async function initialize(pool = defaultPool, options = {}) {
   const skipSampleData = options.skipSampleData ?? (process.env.REUSE_SKIP_SEED === "true");
-  const target = options.target || (skipSampleData ? "2" : process.env.FLYWAY_TARGET || undefined);
-  const result = await migrate(pool, { target });
+  const target = options.target || process.env.FLYWAY_TARGET || undefined;
+  const result = await migrate(pool, { target, skipSampleData });
   await ensureAdmin(pool);
   if (process.env.RENDER === "true") await restorePreservedUploads(pool);
   return result;

@@ -54,7 +54,7 @@ router.get("/config", handle(() => ({
 router.get("/products/:id/public", handleMarket(async (req, market, connection) => market.view(await product(req, connection), null)));
 router.use(verifyToken, async (req, res, next) => {
   try {
-    const [[user]] = await pool.query("SELECT id, full_name AS name FROM users WHERE id = ?", [req.user.id]);
+    const [[user]] = await pool.query("SELECT id, full_name AS name, role FROM users WHERE id = ?", [req.user.id]);
     if (!user) return res.status(401).json({ success: false, message: "Tài khoản không tồn tại." });
     req.demoUser = user;
     next();

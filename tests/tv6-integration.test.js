@@ -6,6 +6,7 @@
  */
 const { test, before, after } = require("node:test");
 const assert = require("node:assert/strict");
+const fs = require("node:fs/promises");
 const path = require("node:path");
 
 let sqliteAvailable = true;
@@ -96,6 +97,13 @@ test("đăng tin, phân quyền sửa, duyệt, đánh dấu đã bán, xóa", o
   assert.equal(created.status, 201);
   assert.equal(created.json.data.status, "pending");
   const id = created.json.data.id;
+  const photo = created.json.data.images[0].image_url;
+  await fs.unlink(path.join(require("../server/config/uploads"), "products", path.basename(photo)));
+  const restored = await fetch(base + photo);
+  assert.equal(restored.status, 200);
+  assert.equal(restored.headers.get("content-type"), "image/png");
+  assert.deepEqual(Buffer.from(await restored.arrayBuffer()), PNG);
+  assert.equal((await api("GET", "/api/products/" + id, { token: tokens.admin })).status, 200);
   assert.equal((await api("POST", "/api/products", { form: productForm("x") })).status, 401);
   assert.equal((await api("PUT", "/api/products/" + id, { token: tokens.binh, body: { price: 1 } })).status, 403);
   assert.equal((await api("GET", "/api/users/my-products", { token: tokens.test })).json.data.length, 1);
@@ -103,6 +111,38 @@ test("đăng tin, phân quyền sửa, duyệt, đánh dấu đã bán, xóa", o
   assert.equal((await api("PUT", "/api/admin/products/" + id + "/approve", { token: tokens.admin })).status, 409);
   assert.equal((await api("PUT", "/api/products/" + id + "/sold", { token: tokens.test })).status, 200);
   assert.equal((await api("DELETE", "/api/products/" + id, { token: tokens.test })).status, 200);
+  assert.equal((await fetch(base + photo)).status, 404);
+});
+
+test("quản trị viên xem tin chờ duyệt, đăng bán và quản lý đấu giá, nhưng không thể mua", opts, async () => {
+  const admin = { token: tokens.admin };
+  assert.equal((await api("GET", "/api/products/6", admin)).status, 200);
+  assert.equal((await api("GET", "/api/demo/dashboard", admin)).status, 200);
+  assert.equal((await api("GET", "/api/demo/products/7", admin)).json.data.canBuy, false);
+  for (const action of ["buy", "offer", "bid"]) {
+    assert.equal((await api("POST", "/api/demo/products/7/" + action, admin)).status, 403);
+  }
+  const created = await api("POST", "/api/products", { ...admin, form: productForm("Tin của quản trị viên") });
+  assert.equal(created.status, 201);
+  const id = created.json.data.id;
+  try {
+    assert.equal((await api("PUT", `/api/admin/products/${id}/approve`, admin)).status, 200);
+    assert.equal((await api("POST", `/api/demo/products/${id}/open-auction`, {
+      ...admin, body: { opening: 10000, minutes: 1 }
+    })).status, 200);
+    const bidder = { token: tokens.binh, body: { amount: 10000 } };
+    await api("POST", "/api/demo/wallet/top-up", bidder);
+    assert.equal((await api("POST", `/api/demo/products/${id}/bid`, bidder)).status, 200);
+    await pool.query("UPDATE users SET role = 'admin' WHERE id = 3");
+    try {
+      assert.equal((await api("POST", `/api/demo/products/${id}/close-auction`, admin)).status, 200);
+      assert.equal((await api("GET", `/api/demo/products/${id}`, admin)).json.data.order, null);
+    } finally {
+      await pool.query("UPDATE users SET role = 'user' WHERE id = 3");
+    }
+  } finally {
+    await api("DELETE", `/api/products/${id}`, admin);
+  }
 });
 
 test("quản trị: phân quyền, thống kê, người dùng, danh mục", opts, async () => {
@@ -197,7 +237,8 @@ test("server chính dùng tài khoản, sản phẩm và lịch sử giao dịch
   assert.equal(dashboard.orders[0].total, 300000);
   assert.equal((await api("GET", "/api/demo/dashboard", { token: tokens.test })).json.data.orders.length, 0);
   const [[stored]] = await pool.query("SELECT snapshot FROM marketplace_trade_state WHERE id = 1");
-  assert.equal(JSON.parse(stored.snapshot).products[0][1].order.id, dashboard.orders[0].id);
+  const productTrade = new Map(JSON.parse(stored.snapshot).products).get(7);
+  assert.equal(productTrade.order.id, dashboard.orders[0].id);
   assert.equal((await api("GET", "/api/products/7")).json.data.status, "approved");
 });
 

@@ -148,6 +148,7 @@ function createMarket(now = Date.now, state = {}) {
     return {
       ...data,
       isSeller: own,
+      canBuy: actor.role !== "admin",
       isLeading: item.auction?.status === "open" && item.auction.leader?.id === actor.id,
       offers: item.offers.filter(offer => own || offer.buyerId === actor.id),
       threads: [...threads].map(([id, name]) => ({ id, name })),
@@ -156,6 +157,9 @@ function createMarket(now = Date.now, state = {}) {
   }
 
   function act(product, actor, action, body) {
+    if (actor.role === "admin" && ["buy", "bid", "offer"].includes(action)) {
+      fail(403, "Tài khoản quản trị viên không được mua sản phẩm.");
+    }
     settleExpired();
     const item = itemFor(product);
     item.product = product;

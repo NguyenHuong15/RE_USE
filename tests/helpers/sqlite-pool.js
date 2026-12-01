@@ -36,6 +36,7 @@ function createSqlitePool() {
   }
   const connection = () => ({
     query: async (s, p) => run(s, p),
+    execute: async (s, p) => run(s, p),
     beginTransaction: async () => db.exec("BEGIN"),
     commit: async () => db.exec("COMMIT"),
     rollback: async () => { try { db.exec("ROLLBACK"); } catch (e) { /* bỏ qua */ } },

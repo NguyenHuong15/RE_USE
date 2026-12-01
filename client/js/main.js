@@ -116,16 +116,19 @@ function renderProductCard(product, isWishlisted = false) {
   `;
 }
 
+function sessionUser() {
+  try {
+    return localStorage.getItem('token') ? JSON.parse(localStorage.getItem('user')) : null;
+  } catch {
+    return null;
+  }
+}
+
 function renderHeader() {
   const host = document.getElementById('site-header');
   if (!host) return;
   host.classList.add('site-header');
-  let user;
-  try {
-    user = localStorage.getItem('token') ? JSON.parse(localStorage.getItem('user')) : null;
-  } catch {
-    user = null;
-  }
+  const user = sessionUser();
   const name = (typeof user?.full_name === 'string' && user.full_name.trim()) || 'Tài khoản';
   const initials = name.split(/\s+/).slice(-2).map(word => [...word][0]).join('').toLocaleUpperCase('vi-VN');
   const search = new URLSearchParams(location.search).get('search') || '';
@@ -303,6 +306,7 @@ function getDemoUserId() {
 }
 
 function demoCartKey() {
+  if (sessionUser()?.role === 'admin') return null;
   const id = getDemoUserId();
   return id ? 'reuse-demo-cart:' + id : null;
 }
@@ -371,6 +375,14 @@ async function renderDemoHeaderLinks() {
   const config = await loadReuseDemoConfig();
   const menu = document.querySelector('#site-header .header-shopping');
   if (!config || !menu) return;
+  if (sessionUser()?.role === 'admin') {
+    const orders = document.createElement('a');
+    orders.href = '/pages/orders.html';
+    orders.className = 'header-menu-item';
+    orders.textContent = 'Lịch sử đơn mua';
+    document.querySelector('.header-account-menu [data-header-logout]')?.before(orders);
+    return;
+  }
   menu.innerHTML = `
     <summary class="header-tool" aria-label="Mua hàng" title="Giỏ hàng và đơn mua">
       <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
