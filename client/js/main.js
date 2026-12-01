@@ -159,9 +159,12 @@ function renderHeader() {
             ${user ? `
               <p class="header-menu-name">${escapeHtml(name)}</p>
               <a class="header-menu-item" href="/pages/profile.html"><i class="fa-regular fa-user" aria-hidden="true"></i> Hồ sơ cá nhân</a>
-              <a class="header-menu-item" href="/pages/wishlist.html"><i class="fa-regular fa-heart" aria-hidden="true"></i> Đồ đã lưu</a>
-              <a class="header-menu-item" href="/pages/my-products.html"><i class="fa-regular fa-rectangle-list" aria-hidden="true"></i> Tin đăng của tôi</a>
-              ${user.role === 'admin' ? '<a class="header-menu-item" href="/pages/admin.html"><i class="fa-solid fa-gear" aria-hidden="true"></i> Quản trị</a>' : ''}
+              ${user.role === 'admin' ? `
+                <a class="header-menu-item" href="/pages/admin.html"><i class="fa-solid fa-gear" aria-hidden="true"></i> Quản trị</a>
+              ` : `
+                <a class="header-menu-item" href="/pages/wishlist.html"><i class="fa-regular fa-heart" aria-hidden="true"></i> Đồ đã lưu</a>
+                <a class="header-menu-item" href="/pages/my-products.html"><i class="fa-regular fa-rectangle-list" aria-hidden="true"></i> Tin đăng của tôi</a>
+              `}
               <button class="header-menu-item" type="button" data-header-logout><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Đăng xuất</button>
             ` : `
               <a class="header-menu-item" href="/pages/login.html">Đăng nhập</a>
@@ -372,17 +375,10 @@ function createDemoCartButton(id) {
 }
 
 async function renderDemoHeaderLinks() {
+  if (sessionUser()?.role === 'admin') return;
   const config = await loadReuseDemoConfig();
   const menu = document.querySelector('#site-header .header-shopping');
   if (!config || !menu) return;
-  if (sessionUser()?.role === 'admin') {
-    const orders = document.createElement('a');
-    orders.href = '/pages/orders.html';
-    orders.className = 'header-menu-item';
-    orders.textContent = 'Lịch sử đơn mua';
-    document.querySelector('.header-account-menu [data-header-logout]')?.before(orders);
-    return;
-  }
   menu.innerHTML = `
     <summary class="header-tool" aria-label="Mua hàng" title="Giỏ hàng và đơn mua">
       <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
