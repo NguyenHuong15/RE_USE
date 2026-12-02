@@ -9,7 +9,7 @@ const router = express.Router();
 const isolated = process.env.REUSE_DEMO === "1";
 
 function groupUrl() {
-  const fallback = "https://github.com/nguyenquochung25206-hub/BAN_DO_CU";
+  const fallback = "https://github.com/NguyenHuong15/RE_USE";
   try {
     const url = new URL(process.env.REUSE_GROUP_URL || fallback);
     return url.protocol === "https:" && !url.username && !url.password ? url.href : fallback;

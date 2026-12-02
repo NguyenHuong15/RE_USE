@@ -430,16 +430,13 @@ async function renderDemoFooterLinks() {
   if (!config || !links) return;
   const nav = document.createElement('nav');
   nav.className = 'footer-links';
-  nav.setAttribute('aria-label', 'Giao dịch và nhóm dự án');
-  const demo = document.createElement('a');
-  demo.href = '/pages/demo.html';
-  demo.textContent = config.integrated ? 'Giao dịch' : 'Giao dịch thử';
+  nav.setAttribute('aria-label', 'Mã nguồn dự án');
   const group = document.createElement('a');
   group.href = config.groupUrl;
-  group.textContent = 'Nhóm REUSE';
+  group.textContent = 'GitHub';
   group.target = '_blank';
   group.rel = 'noopener noreferrer';
-  nav.append(demo, group);
+  nav.append(group);
   links.append(nav);
 }
 
