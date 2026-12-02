@@ -210,7 +210,7 @@
     quick.append(communication);
     if (canBuy && !isSeller && product.status === "approved") {
       try {
-        var state = (await apiFetch("/demo/products/" + encodeURIComponent(product.id) + "/public")).data;
+        var state = (await apiFetch("/demo/products/" + encodeURIComponent(product.id) + (user ? "" : "/public"))).data;
         if (seq !== loadSeq) return;
         if (state.sold) primary.textContent = "Xem giao dịch";
         else if (state.auction?.status === "open") {
@@ -219,7 +219,9 @@
         } else {
           row.append(createDemoCartButton(Number(product.id)));
         }
-      } catch { /* The checkout link remains available if the preview cannot load. */ }
+      } catch (err) {
+        if (err.status === 404 && seq === loadSeq) location.replace("/pages/products.html");
+      }
     }
   }
 
@@ -429,11 +431,11 @@
       if (err instanceof TypeError) {
         showError("Không kết nối được máy chủ", "Vui lòng kiểm tra mạng và thử lại.", true);
       } else {
-        // apiFetch chỉ cho biết thông báo của server (VD "Không tìm thấy sản phẩm"), không có mã HTTP
         showError("Không thể xem sản phẩm này", (err && err.message) || "Sản phẩm không tồn tại hoặc đã bị gỡ.", true);
       }
     }
   }
 
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
   load();
 })();

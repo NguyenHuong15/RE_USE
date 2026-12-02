@@ -133,6 +133,7 @@ function createMarket(now = Date.now, state = {}) {
     settleExpired();
     const item = itemFor(product);
     item.product = product;
+    if (!canSeeOrder(item.order, actor)) return null;
     const data = publicInfo(item);
     if (!actor) return data;
     const own = product.sellerId === actor.id;
@@ -156,6 +157,10 @@ function createMarket(now = Date.now, state = {}) {
     };
   }
 
+  function canSeeOrder(order, actor) {
+    return !order || actor?.id === order.sellerId || actor?.id === order.buyerId || actor?.role === "admin";
+  }
+
   function act(product, actor, action, body) {
     if (actor.role === "admin" && ["buy", "bid", "offer"].includes(action)) {
       fail(403, "Tài khoản quản trị viên không được mua sản phẩm.");
@@ -165,6 +170,7 @@ function createMarket(now = Date.now, state = {}) {
     item.product = product;
     const isSeller = product.sellerId === actor.id;
     const order = item.order;
+    if (!canSeeOrder(order, actor)) fail(404, "Không tìm thấy sản phẩm.");
 
     if (action === "comment" || action === "message") {
       const threadBuyerId = action === "comment" ? null : Number(body.threadBuyerId);
@@ -309,7 +315,9 @@ function createMarket(now = Date.now, state = {}) {
       return { reference: `REUSE-DH${order.id}`, method: order.paymentMethod, total: order.total };
     },
     messages(product, actor, threadBuyerId) {
-      return conversation(itemFor(product), actor, threadBuyerId).slice(-60);
+      const item = itemFor(product);
+      if (!canSeeOrder(item.order, actor)) fail(404, "Không tìm thấy sản phẩm.");
+      return conversation(item, actor, threadBuyerId).slice(-60);
     },
     topUp(actor, value) {
       settleExpired();

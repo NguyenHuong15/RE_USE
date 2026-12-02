@@ -31,6 +31,6 @@ async function apiFetch(path, options = {}) {
     localStorage.removeItem("user");
     if (!location.pathname.endsWith("login.html")) location.href = "/pages/login.html";
   }
-  if (!res.ok) throw new Error(data.message || "Có lỗi xảy ra");
+  if (!res.ok) throw Object.assign(new Error(data.message || "Có lỗi xảy ra"), { status: res.status });
   return data;
 }

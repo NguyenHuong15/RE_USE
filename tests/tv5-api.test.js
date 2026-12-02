@@ -6,6 +6,10 @@ const path = require("node:path");
 const { randomUUID } = require("node:crypto");
 let queries = [];
 const databasePath = require.resolve("../server/config/database");
+const storePath = require.resolve("../server/demo/store");
+require.cache[storePath] = { id: storePath, filename: storePath, loaded: true, exports: {
+  purchaseBuyers: async () => new Map()
+} };
 require.cache[databasePath] = { id: databasePath, filename: databasePath, loaded: true, exports: {
   async query(sql, values) {
     const expected = queries.shift();

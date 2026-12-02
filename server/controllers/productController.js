@@ -24,6 +24,7 @@ const jwt = require("jsonwebtoken");
 const Product = require("../models/Product");
 const Category = require("../models/Category");
 const User = require("../models/User");
+const { purchaseBuyers } = require("../demo/store");
 
 // ---------------------------------------------------------------- Hằng số (khớp Biên bản tuần 1)
 const CONDITIONS = ["new", "like_new", "good", "fair"];
@@ -194,11 +195,12 @@ async function getOptionalUser(req) {
   return user?.status === "active" && user.email === payload.email ? user : null;
 }
 
-/** Ai được xem tin này? approved/sold: mọi người. Trạng thái khác: chủ tin và admin. */
 async function canView(product, req) {
-  if (product.status === "approved" || product.status === "sold") return true;
+  const published = product.status === "approved" || product.status === "sold";
+  const buyerId = published ? (await purchaseBuyers()).get(product.id) : undefined;
+  if (published && buyerId === undefined) return true;
   const user = await getOptionalUser(req);
-  return !!user && (user.id === product.user_id || user.role === "admin");
+  return !!user && (user.id === product.user_id || user.id === buyerId || user.role === "admin");
 }
 
 // ---------------------------------------------------------------- File ảnh
@@ -351,7 +353,8 @@ exports.list = handle("list", async (req, res) => {
   const { errors, filters } = parseListQuery(req.query || {});
   if (Object.keys(errors).length) return fail(res, 400, "Tham số tìm kiếm không hợp lệ", errors);
 
-  const { rows, total } = await Product.findAll({ ...filters, status: "approved" });
+  const excludedIds = [...(await purchaseBuyers()).keys()];
+  const { rows, total } = await Product.findAll({ ...filters, status: "approved", excludedIds });
   return res.json({
     success: true,
     data: rows,

@@ -584,8 +584,8 @@
     const id = currentProduct;
     const seq = requestSeq;
     const wantsChat = communityOpen && !byId("demo-community-card").hidden && communityTab === "communication";
-    const wantsCheckout = me && tradeView && (!tradeView.sold || tradeView.order) && !byId("demo-product-sections").hidden && !byId("demo-panel-checkout").hidden;
-    if (!id || (!wantsChat && !wantsCheckout) || document.hidden || busy || refreshing || getToken() !== sessionToken) return;
+    const wantsCheckout = tradeView && (!tradeView.sold || tradeView.order) && !byId("demo-product-sections").hidden && !byId("demo-panel-checkout").hidden;
+    if (!id || !tradeView || document.hidden || busy || refreshing || getToken() !== sessionToken) return;
     refreshing = true;
     try {
       const { data } = await apiFetch(endpoint(id) + (me ? "" : "/public"));
@@ -618,7 +618,9 @@
         }
       }
       if (discussion === "chat") await refreshChat();
-    } catch { /* The refresh button reports errors from manual requests. */ }
+    } catch (error) {
+      if (error.status === 404 && seq === requestSeq && id === currentProduct) location.replace("/pages/products.html");
+    }
     finally { refreshing = false; }
   }
 
@@ -748,7 +750,10 @@
       apiFetch(endpoint(id) + (me ? "" : "/public")),
       me ? apiFetch("/demo/dashboard") : null,
       apiFetch("/products/" + encodeURIComponent(id))
-    ]);
+    ]).catch(error => {
+      if (error.status === 404 && seq === requestSeq && id === currentProduct) location.replace("/pages/products.html");
+      throw error;
+    });
     if (seq !== requestSeq || getToken() !== sessionToken) return;
     const data = view.data;
     tradeView = data;
@@ -1073,5 +1078,8 @@
     setInterval(updateAuctionClock, 1000);
   }
 
-  init().catch(error => status(error.message, "error"));
+  init().catch(error => {
+    if (error.status === 404) location.replace("/pages/products.html");
+    else status(error.message, "error");
+  });
 })();

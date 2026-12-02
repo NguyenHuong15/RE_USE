@@ -1,9 +1,16 @@
 const { createMarket } = require("./market");
 
 function createMarketStore(pool, { isolated = false } = {}) {
+  function buyersFromSnapshot(state) {
+    return new Map((state.products || []).filter(([, item]) => item.order)
+      .map(([id, item]) => [id, item.order.buyerId]));
+  }
   if (isolated) {
     const market = createMarket();
-    return operation => operation(market, pool);
+    return {
+      withMarket: operation => operation(market, pool),
+      purchaseBuyers: () => buyersFromSnapshot(market.snapshot())
+    };
   }
 
   let initialization;
@@ -54,12 +61,16 @@ function createMarketStore(pool, { isolated = false } = {}) {
     }
   }
 
-  return async function withMarket(operation) {
+  async function ensureInitialized() {
     initialization ??= initialize().catch(error => {
       initialization = undefined;
       throw error;
     });
-    await initialization;
+    return initialization;
+  }
+
+  async function withMarket(operation) {
+    await ensureInitialized();
     const connection = await pool.getConnection();
     try {
       await connection.beginTransaction();
@@ -83,7 +94,16 @@ function createMarketStore(pool, { isolated = false } = {}) {
     } finally {
       connection.release();
     }
+  }
+
+  return {
+    withMarket,
+    async purchaseBuyers() {
+      await ensureInitialized();
+      const [[row]] = await pool.query("SELECT snapshot FROM marketplace_trade_state WHERE id = 1");
+      return buyersFromSnapshot(JSON.parse(row.snapshot));
+    }
   };
 }
 
-module.exports = { createMarketStore };
+module.exports = createMarketStore(require("../config/database"), { isolated: process.env.REUSE_DEMO === "1" });

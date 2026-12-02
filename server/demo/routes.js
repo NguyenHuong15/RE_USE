@@ -3,11 +3,10 @@ const QRCode = require("qrcode");
 const pool = require("../config/database");
 const { verifyToken } = require("../middleware/authMiddleware");
 const { HOME_FEE, VOUCHER, PAYMENT_METHODS } = require("./market");
-const { createMarketStore } = require("./store");
+const { withMarket } = require("./store");
 
 const router = express.Router();
 const isolated = process.env.REUSE_DEMO === "1";
-const withMarket = createMarketStore(pool, { isolated });
 
 function groupUrl() {
   const fallback = "https://github.com/nguyenquochung25206-hub/BAN_DO_CU";
@@ -22,7 +21,9 @@ function groupUrl() {
 function handle(callback) {
   return async (req, res, next) => {
     try {
-      res.json({ success: true, data: await callback(req) });
+      const data = await callback(req);
+      if (data === null) return res.status(404).json({ success: false, message: "Không tìm thấy sản phẩm." });
+      res.json({ success: true, data });
     } catch (error) {
       next(error);
     }

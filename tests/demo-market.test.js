@@ -23,7 +23,7 @@ test("a demo auction releases the previous bid and charges the winner only once 
   const order = market.view(product, secondBuyer).order;
   assert.equal(order.delivery, "pickup");
   assert.equal(order.total, 110000);
-  assert.equal(market.view(product, buyer).order, null);
+  assert.equal(market.view(product, buyer), null);
   assert.deepEqual(market.dashboard(secondBuyer).wallet, { total: 390000, reserved: 0, available: 390000 });
   assert.equal(market.dashboard(seller).wallet.total, 110000);
   assert.throws(() => market.act(product, seller, "close-auction", {}), { status: 409 });
@@ -49,14 +49,15 @@ test("demo purchase uses an accepted offer, validates wallet funds, and keeps pr
   assert.equal(order.paymentMethod, "wallet");
   assert.equal(order.paymentStatus, "paid");
   assert.equal(order.address, checkout.address);
-  assert.equal(market.view(product, secondBuyer).order, null);
+  assert.equal(market.view(product, secondBuyer), null);
   assert.equal(market.dashboard(buyer).voucherAvailable, true);
   assert.equal(market.dashboard(seller).wallet.total, 200000);
   assert.throws(() => market.act(product, buyer, "review", { stars: 5, content: "Good" }), { status: 409 });
   market.act(product, seller, "ready", {});
   market.act(product, buyer, "receive", {});
   market.act(product, buyer, "review", { stars: 5, content: "Good" });
-  assert.equal(market.view(product, null).reviews[0].stars, 5);
+  assert.equal(market.view(product, null), null);
+  assert.equal(market.view(product, seller).reviews[0].stars, 5);
   assert.deepEqual(market.dashboard(buyer).impact, { items: 1, value: 200000 });
 });
 
@@ -94,7 +95,7 @@ for (const method of ["bank", "momo"]) {
     assert.equal(order.total, 210000);
     assert.deepEqual(market.paymentDetails(product, buyer), { reference: `REUSE-DH${order.id}`, total: 210000, method });
     assert.throws(() => market.paymentDetails(product, secondBuyer), { status: 404 });
-    assert.throws(() => market.act(product, secondBuyer, "confirm-payment", {}), { status: 403 });
+    assert.throws(() => market.act(product, secondBuyer, "confirm-payment", {}), { status: 404 });
     assert.throws(() => market.act(product, seller, "ready", {}), { status: 409 });
     market.act(product, buyer, "confirm-payment", {});
     market.act(product, buyer, "confirm-payment", {});

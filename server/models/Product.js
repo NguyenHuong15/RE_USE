@@ -101,6 +101,10 @@ async function findAll(filters = {}) {
   const where = [];
   const params = [];
 
+  if (filters.excludedIds?.length) {
+    where.push(`p.id NOT IN (${filters.excludedIds.map(() => "?").join(", ")})`);
+    params.push(...filters.excludedIds);
+  }
   if (filters.status) { where.push("p.status = ?"); params.push(filters.status); }
   if (filters.userId) { where.push("p.user_id = ?"); params.push(filters.userId); }
   if (filters.categoryId) { where.push("p.category_id = ?"); params.push(filters.categoryId); }

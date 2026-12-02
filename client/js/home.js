@@ -30,6 +30,7 @@ function categoryIcon(name) {
 document.addEventListener('DOMContentLoaded', () => {
   loadHomeCategories();
   loadHomeProducts();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) loadHomeProducts(); });
 });
 
 async function loadHomeCategories() {

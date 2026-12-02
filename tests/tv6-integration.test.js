@@ -231,6 +231,8 @@ test("server chính dùng tài khoản, sản phẩm và lịch sử giao dịch
   const [offer] = sellerView.offers;
   assert.equal(offer.amount, 300000);
   assert.equal((await api("POST", listing + "/decide-offer", { token: tokens.an, body: { offerId: offer.id, decision: "accepted" } })).status, 200);
+  const other = { token: tokens.test };
+  assert.equal((await api("POST", "/api/wishlist", { ...other, body: { product_id: 7 } })).status, 201);
   assert.equal((await api("POST", listing + "/buy", { token: tokens.binh, body: { delivery: "pickup", paymentMethod: "cash", expectedPrice: 300000 } })).status, 200);
   const dashboard = (await api("GET", "/api/demo/dashboard", { token: tokens.binh })).json.data;
   assert.equal(dashboard.orders[0].paymentMethod, "cash");
@@ -239,7 +241,22 @@ test("server chính dùng tài khoản, sản phẩm và lịch sử giao dịch
   const [[stored]] = await pool.query("SELECT snapshot FROM marketplace_trade_state WHERE id = 1");
   const productTrade = new Map(JSON.parse(stored.snapshot).products).get(7);
   assert.equal(productTrade.order.id, dashboard.orders[0].id);
-  assert.equal((await api("GET", "/api/products/7")).json.data.status, "approved");
+  for (const viewer of [{}, other]) {
+    assert.equal((await api("GET", "/api/products/7", viewer)).status, 404);
+    const search = await api("GET", "/api/products?search=Yonex", viewer);
+    assert.equal(search.json.pagination.total, 0);
+    assert.deepEqual(search.json.data, []);
+  }
+  assert.equal((await api("GET", listing + "/public")).status, 404);
+  assert.equal((await api("GET", listing, other)).status, 404);
+  assert.deepEqual((await api("GET", "/api/wishlist/ids", other)).json.data, []);
+  assert.deepEqual((await api("GET", "/api/wishlist", other)).json.data, []);
+  for (const token of [tokens.an, tokens.binh]) {
+    assert.equal((await api("GET", "/api/products/7", { token })).status, 200);
+    assert.equal((await api("GET", listing, { token })).json.data.order.id, productTrade.order.id);
+  }
+  assert.equal((await api("POST", listing + "/ready", { token: tokens.an })).status, 200);
+  assert.equal((await api("POST", listing + "/receive", { token: tokens.binh })).status, 200);
 });
 
 test("đổi email quản trị vô hiệu hóa phiên đăng nhập cũ", opts, async () => {

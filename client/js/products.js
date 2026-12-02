@@ -366,6 +366,7 @@
   }
 
   function bindEvents() {
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
     els.chips.addEventListener("click", function (event) {
       var chip = event.target.closest("[data-category]");
       if (!chip || chip.dataset.category === state.category_id) return;

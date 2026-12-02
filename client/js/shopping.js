@@ -32,6 +32,7 @@
     ]);
     const product = listing.value?.data;
     const view = trade.value?.data;
+    if (listing.reason?.status === 404 || trade.reason?.status === 404) return { id, unavailable: true };
     const offer = view?.offers?.find(entry => entry.buyerId === userId && entry.status === 'accepted');
     const problem = view?.sold || product?.status === 'sold' ? 'Đã bán hoặc đã có đơn thử'
       : !product || !view ? 'Không tải được tin hoặc tin đã bị gỡ'
@@ -129,8 +130,8 @@
           items.push(...await Promise.all(ids.slice(start, start + 6).map(id => readCartItem(id, userId))));
           if (sequence !== loadSequence || token !== getToken()) return;
         }
-        items.filter(item => item.bought).forEach(item => setDemoCartItem(item.id, false));
-        cart = items;
+        cart = items.filter(item => !item.bought && !item.unavailable);
+        items.filter(item => item.bought || item.unavailable).forEach(item => setDemoCartItem(item.id, false));
         renderCart();
       } else {
         const { data } = await apiFetch('/demo/dashboard');
